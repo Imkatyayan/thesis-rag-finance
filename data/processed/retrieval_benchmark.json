@@ -1,0 +1,196 @@
+{
+  "dense_unfiltered": {
+    "metrics": {
+      "overall": {
+        "n": 140,
+        "recall_at_1_pct": 92.14,
+        "recall_at_3_pct": 97.14,
+        "mrr_at_5": 0.9482
+      },
+      "equity": {
+        "n": 100,
+        "recall_at_1_pct": 91.0,
+        "recall_at_3_pct": 96.0,
+        "mrr_at_5": 0.9375
+      },
+      "fund": {
+        "n": 40,
+        "recall_at_1_pct": 95.0,
+        "recall_at_3_pct": 100.0,
+        "mrr_at_5": 0.975
+      }
+    },
+    "top1_misses_count": 11,
+    "top1_miss_samples": [
+      {
+        "group": "equity",
+        "target": "ADANIENT",
+        "query": "financial summary TTM revenue net profit debt equity Adani Enterprises Ltd.",
+        "top3_returned": [
+          "ADANIGREEN",
+          "ADANIPOWER",
+          "ADANIENSOL"
+        ]
+      },
+      {
+        "group": "equity",
+        "target": "HDFCAMC",
+        "query": "financial summary TTM revenue net profit debt equity HDFC Asset Management Company Ltd.",
+        "top3_returned": [
+          "HDFCBANK",
+          "HDFCAMC",
+          "HDFCLIFE"
+        ]
+      },
+      {
+        "group": "equity",
+        "target": "JIOFIN",
+        "query": "financial summary TTM revenue net profit debt equity Jio Financial Services Ltd.",
+        "top3_returned": [
+          "SBIN",
+          "TCS",
+          "BAJFINANCE"
+        ]
+      },
+      {
+        "group": "equity",
+        "target": "KOTAKBANK",
+        "query": "financial summary TTM revenue net profit debt equity Kotak Mahindra Bank Ltd.",
+        "top3_returned": [
+          "TECHM",
+          "SBIN",
+          "PNB"
+        ]
+      },
+      {
+        "group": "equity",
+        "target": "M&M",
+        "query": "financial summary TTM revenue net profit debt equity Mahindra & Mahindra Ltd.",
+        "top3_returned": [
+          "TECHM",
+          "M&M",
+          "MAZDOCK"
+        ]
+      },
+      {
+        "group": "equity",
+        "target": "TATACAP",
+        "query": "financial summary TTM revenue net profit debt equity Tata Capital Ltd.",
+        "top3_returned": [
+          "TCS",
+          "TATACAP",
+          "TMCV"
+        ]
+      },
+      {
+        "group": "equity",
+        "target": "TATACONSUM",
+        "query": "financial summary TTM revenue net profit debt equity Tata Consumer Products Ltd.",
+        "top3_returned": [
+          "TCS",
+          "TATACONSUM",
+          "TMCV"
+        ]
+      },
+      {
+        "group": "equity",
+        "target": "TATASTEEL",
+        "query": "financial summary TTM revenue net profit debt equity Tata Steel Ltd.",
+        "top3_returned": [
+          "TCS",
+          "TATASTEEL",
+          "TATACAP"
+        ]
+      },
+      {
+        "group": "equity",
+        "target": "WIPRO",
+        "query": "financial summary TTM revenue net profit debt equity Wipro Ltd.",
+        "top3_returned": [
+          "LTM",
+          "IDEA",
+          "TCS"
+        ]
+      },
+      {
+        "group": "fund",
+        "target": "149832",
+        "query": "latest NAV 1 year 3 year CAGR returns BANDHAN NIFTY 100 INDEX FUND - Direct Plan - Growth",
+        "top3_returned": [
+          "149447",
+          "149832",
+          "147666"
+        ]
+      }
+    ]
+  },
+  "bm25_sparse": {
+    "metrics": {
+      "overall": {
+        "n": 140,
+        "recall_at_1_pct": 98.57,
+        "recall_at_3_pct": 100.0,
+        "mrr_at_5": 0.9929
+      },
+      "equity": {
+        "n": 100,
+        "recall_at_1_pct": 99.0,
+        "recall_at_3_pct": 100.0,
+        "mrr_at_5": 0.995
+      },
+      "fund": {
+        "n": 40,
+        "recall_at_1_pct": 97.5,
+        "recall_at_3_pct": 100.0,
+        "mrr_at_5": 0.9875
+      }
+    },
+    "top1_misses_count": 2,
+    "top1_miss_samples": [
+      {
+        "group": "equity",
+        "target": "VEDL",
+        "query": "financial summary TTM revenue net profit debt equity Vedanta Ltd.",
+        "top3_returned": [
+          "VAML",
+          "VEDL",
+          "JIOFIN"
+        ]
+      },
+      {
+        "group": "fund",
+        "target": "149868",
+        "query": "latest NAV 1 year 3 year CAGR returns HDFC NIFTY 100 Index Fund - Direct Plan - Growth Option",
+        "top3_returned": [
+          "149870",
+          "149868",
+          "149288"
+        ]
+      }
+    ]
+  },
+  "hybrid_rrf_rerank": {
+    "metrics": {
+      "overall": {
+        "n": 140,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr_at_5": 1.0
+      },
+      "equity": {
+        "n": 100,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr_at_5": 1.0
+      },
+      "fund": {
+        "n": 40,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr_at_5": 1.0
+      }
+    },
+    "top1_misses_count": 0,
+    "top1_miss_samples": []
+  }
+}

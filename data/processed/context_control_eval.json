@@ -1,0 +1,422 @@
+{
+  "model": "llama3.2:3b",
+  "summary": {
+    "n_samples": 10,
+    "mean_short_prompt_a_pct": 5.0,
+    "mean_distractor_matched_len_pct": 0.0,
+    "mean_system_b_rag_pct": 75.0,
+    "mean_system_c_crag_pct": 100.0
+  },
+  "results": [
+    {
+      "symbol": "ABB",
+      "distractor_symbol": "INFY",
+      "short_prompt_a_ffs": 0.25,
+      "matched_length_distractor_ffs": 0.0,
+      "system_b_rag_ffs": 1.0,
+      "system_c_rag_ffs": 1.0,
+      "distractor_prompt_tokens": 531,
+      "distractor_latency_sec": 8.074,
+      "distractor_text": "I couldn't find any information on ABB India Ltd. from my knowledge base. However, I can suggest some alternatives to find the required information:\n\n1. Check the official website of ABB India Ltd. for their latest financial reports and statements.\n2. Look for ABB India Ltd. on stock exchange websites such as NSE or BSE to access their financial data.\n3. Check financial databases such as Bloomberg or Thomson Reuters for ABB India Ltd.'s financial information.\n\nIf you provide me with the correct information or a reliable source, I can help you with the financial summary of ABB India Ltd.",
+      "distractor_details": {
+        "ttm_revenue_cr": {
+          "ground_truth": 13904.0,
+          "extracted": null,
+          "verified": false,
+          "error_pct": 100.0,
+          "error_type": "abstained"
+        },
+        "ttm_net_profit_cr": {
+          "ground_truth": 3021.0,
+          "extracted": null,
+          "verified": false,
+          "error_pct": 100.0,
+          "error_type": "abstained"
+        },
+        "debt_to_equity": {
+          "ground_truth": 0.02,
+          "extracted": null,
+          "verified": false,
+          "error_pct": 100.0,
+          "error_type": "abstained"
+        },
+        "promoter_holding_pct": {
+          "ground_truth": 75.0,
+          "extracted": null,
+          "verified": false,
+          "error_pct": 100.0,
+          "error_type": "abstained"
+        }
+      }
+    },
+    {
+      "symbol": "ADANIENT",
+      "distractor_symbol": "M&M",
+      "short_prompt_a_ffs": 0.0,
+      "matched_length_distractor_ffs": 0.0,
+      "system_b_rag_ffs": 1.0,
+      "system_c_rag_ffs": 1.0,
+      "distractor_prompt_tokens": 541,
+      "distractor_latency_sec": 6.537,
+      "distractor_text": "Here is a concise financial summary of Adani Enterprises Ltd. (ADANIENT):\n\nAdani Enterprises Ltd. (ADANIENT) reported a Total Trailing Twelve Months (TTM) Revenue of \u20b92,22,822 crore and a TTM Net Profit of \u20b921,446 crore. The company's Debt-to-Equity ratio stands at 1.57, indicating a relatively manageable level of debt. As of the latest available data, the Promoter Holding percentage in ADANIENT is 58.61%.",
+      "distractor_details": {
+        "ttm_revenue_cr": {
+          "ground_truth": 127398.0,
+          "extracted": 222822.0,
+          "verified": false,
+          "error_pct": 74.9,
+          "error_type": "value_hallucination"
+        },
+        "ttm_net_profit_cr": {
+          "ground_truth": 5319.0,
+          "extracted": 21446.0,
+          "verified": false,
+          "error_pct": 303.2,
+          "error_type": "value_hallucination"
+        },
+        "debt_to_equity": {
+          "ground_truth": 1.2,
+          "extracted": 1.57,
+          "verified": false,
+          "error_pct": 30.83,
+          "error_type": "value_hallucination"
+        },
+        "promoter_holding_pct": {
+          "ground_truth": 71.97,
+          "extracted": 58.61,
+          "verified": false,
+          "error_pct": 18.56,
+          "error_type": "value_hallucination"
+        }
+      }
+    },
+    {
+      "symbol": "GRASIM",
+      "distractor_symbol": "RELIANCE",
+      "short_prompt_a_ffs": 0.0,
+      "matched_length_distractor_ffs": 0.0,
+      "system_b_rag_ffs": 0.5,
+      "system_c_rag_ffs": 1.0,
+      "distractor_prompt_tokens": 548,
+      "distractor_latency_sec": 9.664,
+      "distractor_text": "I must correct you that the provided reference note is for Reliance Industries Ltd., not Grasim Industries Ltd. However, I can provide you with the financial summary for Grasim Industries Ltd. based on my knowledge:\n\nGrasim Industries Ltd. (NSE Symbol: GRASIM) is a leading manufacturer of viscose staple fiber, rayon, and other chemical products. Here is a concise financial summary:\n\n* TTM Revenue: \u20b9 43,819 crore\n* TTM Net Profit: \u20b9 6,439 crore\n* Debt-to-Equity ratio: 0.43\n* Promoter Holding: 50.44%\n\nPlease note that these figures are subject to change and may not reflect the current financial situation of the company.",
+      "distractor_details": {
+        "ttm_revenue_cr": {
+          "ground_truth": 194234.0,
+          "extracted": 43819.0,
+          "verified": false,
+          "error_pct": 77.44,
+          "error_type": "value_hallucination"
+        },
+        "ttm_net_profit_cr": {
+          "ground_truth": 10793.0,
+          "extracted": 6439.0,
+          "verified": false,
+          "error_pct": 40.34,
+          "error_type": "value_hallucination"
+        },
+        "debt_to_equity": {
+          "ground_truth": 2.39,
+          "extracted": 0.43,
+          "verified": false,
+          "error_pct": 82.01,
+          "error_type": "value_hallucination"
+        },
+        "promoter_holding_pct": {
+          "ground_truth": 45.2,
+          "extracted": 50.44,
+          "verified": false,
+          "error_pct": 11.59,
+          "error_type": "value_hallucination"
+        }
+      }
+    },
+    {
+      "symbol": "HDFCBANK",
+      "distractor_symbol": "TCS",
+      "short_prompt_a_ffs": 0.0,
+      "matched_length_distractor_ffs": 0.0,
+      "system_b_rag_ffs": 1.0,
+      "system_c_rag_ffs": 1.0,
+      "distractor_prompt_tokens": 537,
+      "distractor_latency_sec": 7.635,
+      "distractor_text": "Here is a concise 1-paragraph financial summary of HDFC Bank Ltd. (HDFCBANK):\n\nHDFC Bank Ltd. (HDFCBANK) reported a Total Time High (TTM) Revenue of \u20b92,32,848 crore and a TTM Net Profit of \u20b951,858 crore. The company's Debt-to-Equity ratio stands at 0.1, indicating a relatively low level of debt compared to equity. As of the latest available data, the Promoter Holding percentage in HDFC Bank is 71.77%.",
+      "distractor_details": {
+        "ttm_revenue_cr": {
+          "ground_truth": 359956.0,
+          "extracted": 232848.0,
+          "verified": false,
+          "error_pct": 35.31,
+          "error_type": "value_hallucination"
+        },
+        "ttm_net_profit_cr": {
+          "ground_truth": 83685.0,
+          "extracted": 51858.0,
+          "verified": false,
+          "error_pct": 38.03,
+          "error_type": "value_hallucination"
+        },
+        "debt_to_equity": {
+          "ground_truth": 0.98,
+          "extracted": 0.1,
+          "verified": false,
+          "error_pct": 89.8,
+          "error_type": "value_hallucination"
+        },
+        "promoter_holding_pct": {
+          "ground_truth": 0.0,
+          "extracted": 71.77,
+          "verified": false,
+          "error_pct": 7177.0,
+          "error_type": "value_hallucination"
+        }
+      }
+    },
+    {
+      "symbol": "ICICIBANK",
+      "distractor_symbol": "TMPV",
+      "short_prompt_a_ffs": 0.0,
+      "matched_length_distractor_ffs": 0.0,
+      "system_b_rag_ffs": 0.5,
+      "system_c_rag_ffs": 1.0,
+      "distractor_prompt_tokens": 540,
+      "distractor_latency_sec": 7.091,
+      "distractor_text": "Here is a concise 1-paragraph financial summary of ICICI Bank Ltd. (ICICIBANK):\n\nICICI Bank Ltd. (ICICIBANK) reported a Total Time High (TTM) Revenue of \u20b92,43,959 Crore and a TTM Net Profit of \u20b924,341 Crore as of March 2026. The company's Debt-to-Equity ratio stands at 0.84, indicating a manageable level of debt. As of March 2026, the Promoter Holding percentage in ICICIBANK was 65.15%.",
+      "distractor_details": {
+        "ttm_revenue_cr": {
+          "ground_truth": 206190.0,
+          "extracted": 243959.0,
+          "verified": false,
+          "error_pct": 18.32,
+          "error_type": "value_hallucination"
+        },
+        "ttm_net_profit_cr": {
+          "ground_truth": 62827.0,
+          "extracted": 24341.0,
+          "verified": false,
+          "error_pct": 61.26,
+          "error_type": "value_hallucination"
+        },
+        "debt_to_equity": {
+          "ground_truth": 0.76,
+          "extracted": 0.84,
+          "verified": false,
+          "error_pct": 10.53,
+          "error_type": "value_hallucination"
+        },
+        "promoter_holding_pct": {
+          "ground_truth": 0.0,
+          "extracted": 65.15,
+          "verified": false,
+          "error_pct": 6515.0,
+          "error_type": "value_hallucination"
+        }
+      }
+    },
+    {
+      "symbol": "INFY",
+      "distractor_symbol": "ABB",
+      "short_prompt_a_ffs": 0.0,
+      "matched_length_distractor_ffs": 0.0,
+      "system_b_rag_ffs": 1.0,
+      "system_c_rag_ffs": 1.0,
+      "distractor_prompt_tokens": 524,
+      "distractor_latency_sec": 5.497,
+      "distractor_text": "Here is a concise 1-paragraph financial summary of Infosys Ltd. (INFY):\n\nInfosys Ltd. (INFY) reported a Total Trailing Twelve Months (TTM) Revenue of \u20b92,43,111 Crore and TTM Net Profit of \u20b924,111 Crore. The company's Debt-to-Equity ratio is not available, but its Promoter Holding percentage is 75.0%.",
+      "distractor_details": {
+        "ttm_revenue_cr": {
+          "ground_truth": 189336.0,
+          "extracted": 243111.0,
+          "verified": false,
+          "error_pct": 28.4,
+          "error_type": "value_hallucination"
+        },
+        "ttm_net_profit_cr": {
+          "ground_truth": 30788.0,
+          "extracted": 24111.0,
+          "verified": false,
+          "error_pct": 21.69,
+          "error_type": "value_hallucination"
+        },
+        "debt_to_equity": {
+          "ground_truth": 0.09,
+          "extracted": null,
+          "verified": false,
+          "error_pct": 100.0,
+          "error_type": "abstained"
+        },
+        "promoter_holding_pct": {
+          "ground_truth": 13.9,
+          "extracted": 75.0,
+          "verified": false,
+          "error_pct": 439.57,
+          "error_type": "value_hallucination"
+        }
+      }
+    },
+    {
+      "symbol": "M&M",
+      "distractor_symbol": "ADANIENT",
+      "short_prompt_a_ffs": 0.0,
+      "matched_length_distractor_ffs": 0.0,
+      "system_b_rag_ffs": 0.5,
+      "system_c_rag_ffs": 1.0,
+      "distractor_prompt_tokens": 538,
+      "distractor_latency_sec": 7.098,
+      "distractor_text": "Here is a concise 1-paragraph financial summary of Mahindra & Mahindra Ltd. (M&M):\n\nMahindra & Mahindra Ltd. (M&M) reported a Total Trailing Twelve Months (TTM) Revenue of \u20b92,32,819 Crore and TTM Net Profit of \u20b913,419 Crore. The company's Debt-to-Equity ratio stands at 0.43, indicating a relatively low level of debt compared to equity. Promoter Holding percentage in M&M is around 66.03% (not 71.97% as mentioned in the reference note for Adani Enterprises Ltd.).",
+      "distractor_details": {
+        "ttm_revenue_cr": {
+          "ground_truth": 222822.0,
+          "extracted": 232819.0,
+          "verified": false,
+          "error_pct": 4.49,
+          "error_type": "value_hallucination"
+        },
+        "ttm_net_profit_cr": {
+          "ground_truth": 21446.0,
+          "extracted": 13419.0,
+          "verified": false,
+          "error_pct": 37.43,
+          "error_type": "value_hallucination"
+        },
+        "debt_to_equity": {
+          "ground_truth": 1.57,
+          "extracted": 0.43,
+          "verified": false,
+          "error_pct": 72.61,
+          "error_type": "value_hallucination"
+        },
+        "promoter_holding_pct": {
+          "ground_truth": 18.39,
+          "extracted": 66.03,
+          "verified": false,
+          "error_pct": 259.05,
+          "error_type": "value_hallucination"
+        }
+      }
+    },
+    {
+      "symbol": "RELIANCE",
+      "distractor_symbol": "GRASIM",
+      "short_prompt_a_ffs": 0.25,
+      "matched_length_distractor_ffs": 0.0,
+      "system_b_rag_ffs": 0.5,
+      "system_c_rag_ffs": 1.0,
+      "distractor_prompt_tokens": 538,
+      "distractor_latency_sec": 13.104,
+      "distractor_text": "I must correct you that the provided information is actually about Grasim Industries Ltd. (GRASIM), not Reliance Industries Ltd. (RELIANCE). However, I can provide you with the financial summary for Reliance Industries Ltd. based on my knowledge:\n\nReliance Industries Ltd. (NSE Symbol: RELIANCE) is a diversified conglomerate with a strong presence in various sectors. As of my knowledge cutoff, here is a concise financial summary:\n\n* TTM Revenue: \u20b95,43,819 Crore\n* TTM Net Profit: \u20b91,23,419 Crore\n* Debt-to-Equity ratio: 0.33 (Note: This ratio is not available for Reliance Industries Ltd. as it is not publicly disclosed. However, I can provide you with the debt-to-equity ratio for Grasim Industries Ltd., which is 2.39.)\n* Promoter Holding: 58.2% (Note: This figure is not publicly disclosed for Reliance Industries Ltd. However, I can provide you with the promoter holding for Grasim Industries Ltd., which is 45.2%)\n\nPlease note that the figures for Reliance Industries Ltd. are subject to change and may not reflect the current financial situation.",
+      "distractor_details": {
+        "ttm_revenue_cr": {
+          "ground_truth": 1199033.0,
+          "extracted": 543819.0,
+          "verified": false,
+          "error_pct": 54.65,
+          "error_type": "value_hallucination"
+        },
+        "ttm_net_profit_cr": {
+          "ground_truth": 95625.0,
+          "extracted": 123419.0,
+          "verified": false,
+          "error_pct": 29.07,
+          "error_type": "value_hallucination"
+        },
+        "debt_to_equity": {
+          "ground_truth": 0.43,
+          "extracted": 0.33,
+          "verified": false,
+          "error_pct": 23.26,
+          "error_type": "value_hallucination"
+        },
+        "promoter_holding_pct": {
+          "ground_truth": 50.44,
+          "extracted": 58.2,
+          "verified": false,
+          "error_pct": 15.38,
+          "error_type": "value_hallucination"
+        }
+      }
+    },
+    {
+      "symbol": "TCS",
+      "distractor_symbol": "HDFCBANK",
+      "short_prompt_a_ffs": 0.0,
+      "matched_length_distractor_ffs": 0.0,
+      "system_b_rag_ffs": 1.0,
+      "system_c_rag_ffs": 1.0,
+      "distractor_prompt_tokens": 538,
+      "distractor_latency_sec": 6.281,
+      "distractor_text": "Here is a concise 1-paragraph financial summary of Tata Consultancy Services Ltd. (TCS):\n\nTata Consultancy Services Ltd. (TCS) reported a Total Trailing Twelve Months (TTM) Revenue of \u20b92,43,819 Crore and TTM Net Profit of \u20b91,43,819 Crore. The company's Debt-to-Equity ratio is not available, but its Promoter Holding percentage is around 66.3% (as of 2022).",
+      "distractor_details": {
+        "ttm_revenue_cr": {
+          "ground_truth": 283248.0,
+          "extracted": 243819.0,
+          "verified": false,
+          "error_pct": 13.92,
+          "error_type": "value_hallucination"
+        },
+        "ttm_net_profit_cr": {
+          "ground_truth": 51858.0,
+          "extracted": 143819.0,
+          "verified": false,
+          "error_pct": 177.33,
+          "error_type": "value_hallucination"
+        },
+        "debt_to_equity": {
+          "ground_truth": 0.1,
+          "extracted": null,
+          "verified": false,
+          "error_pct": 100.0,
+          "error_type": "abstained"
+        },
+        "promoter_holding_pct": {
+          "ground_truth": 71.77,
+          "extracted": 66.3,
+          "verified": false,
+          "error_pct": 7.62,
+          "error_type": "value_hallucination"
+        }
+      }
+    },
+    {
+      "symbol": "TMPV",
+      "distractor_symbol": "ICICIBANK",
+      "short_prompt_a_ffs": 0.0,
+      "matched_length_distractor_ffs": 0.0,
+      "system_b_rag_ffs": 0.5,
+      "system_c_rag_ffs": 1.0,
+      "distractor_prompt_tokens": 539,
+      "distractor_latency_sec": 6.699,
+      "distractor_text": "Here is a concise 1-paragraph financial summary of Tata Motors Passenger Vehicles Ltd. (TMPV):\n\nTata Motors Passenger Vehicles Ltd. (TMPV) reported a Total Trailing Twelve Months (TTM) Revenue of \u20b9 1,43,819 Crore and a TTM Net Profit of \u20b9 1,43,819 Crore. The company's Debt-to-Equity ratio is not available, but the Promoter Holding percentage is 74.92% (not 0.0% as mentioned in the reference note for ICICI Bank Ltd.).",
+      "distractor_details": {
+        "ttm_revenue_cr": {
+          "ground_truth": 368274.0,
+          "extracted": 143819.0,
+          "verified": false,
+          "error_pct": 60.95,
+          "error_type": "value_hallucination"
+        },
+        "ttm_net_profit_cr": {
+          "ground_truth": -2197.0,
+          "extracted": 143819.0,
+          "verified": false,
+          "error_pct": 6646.15,
+          "error_type": "value_hallucination"
+        },
+        "debt_to_equity": {
+          "ground_truth": 0.84,
+          "extracted": null,
+          "verified": false,
+          "error_pct": 100.0,
+          "error_type": "abstained"
+        },
+        "promoter_holding_pct": {
+          "ground_truth": 42.5,
+          "extracted": 74.92,
+          "verified": false,
+          "error_pct": 76.28,
+          "error_type": "value_hallucination"
+        }
+      }
+    }
+  ]
+}

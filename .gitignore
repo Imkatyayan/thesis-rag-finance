@@ -1,0 +1,35 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# IDE / Editor config
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific data files (keep raw scrapes & binary DBs ignored; track verified JSON deliverables)
+data/raw/stocks/*
+!data/raw/stocks/.gitkeep
+data/raw/funds/*
+!data/raw/funds/.gitkeep
+data/raw/screener/*
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/*.json
+
+# DB and local secrets
+.env
+*.db
+chroma_db/
+faiss_index/
