@@ -1,0 +1,1311 @@
+{
+  "generated_at_utc": "2026-12-06T16:43:20.029098+00:00",
+  "corpus_size": 140,
+  "canonical_regime": {
+    "exact_lookup_baseline": {
+      "exact_symbol_or_code_r1_pct": 15.71,
+      "exact_canonical_name_r1_pct": 100.0,
+      "unique_alias_substring_r1_pct": 28.57
+    },
+    "dense_only": {
+      "recall_at_1_pct": 94.29,
+      "recall_at_3_pct": 99.29,
+      "mrr": 0.9696,
+      "misses_count": 8,
+      "misses": [
+        "ADANIENT",
+        "HDFCAMC",
+        "M&M",
+        "TATACAP",
+        "TATACONSUM",
+        "TATASTEEL",
+        "149832",
+        "140175"
+      ]
+    },
+    "bm25_only": {
+      "recall_at_1_pct": 98.57,
+      "recall_at_3_pct": 100.0,
+      "mrr": 0.9929,
+      "misses_count": 2,
+      "misses": [
+        "VEDL",
+        "149868"
+      ]
+    },
+    "hybrid_sensitivity_grid": [
+      {
+        "pool": 5,
+        "rrf_k": 20,
+        "header_weight": 0.0,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9952,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.095068,
+        "mean_top_bonus": 0.0
+      },
+      {
+        "pool": 5,
+        "rrf_k": 20,
+        "header_weight": 0.002,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9964,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.095068,
+        "mean_top_bonus": 0.001831
+      },
+      {
+        "pool": 5,
+        "rrf_k": 20,
+        "header_weight": 0.005,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.004596
+      },
+      {
+        "pool": 5,
+        "rrf_k": 20,
+        "header_weight": 0.01,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.009193
+      },
+      {
+        "pool": 5,
+        "rrf_k": 20,
+        "header_weight": 0.02,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.018386
+      },
+      {
+        "pool": 5,
+        "rrf_k": 20,
+        "header_weight": 0.03,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.027579
+      },
+      {
+        "pool": 5,
+        "rrf_k": 20,
+        "header_weight": 0.05,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.045965
+      },
+      {
+        "pool": 5,
+        "rrf_k": 60,
+        "header_weight": 0.0,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9952,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.032766,
+        "mean_top_bonus": 0.0
+      },
+      {
+        "pool": 5,
+        "rrf_k": 60,
+        "header_weight": 0.002,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.001839
+      },
+      {
+        "pool": 5,
+        "rrf_k": 60,
+        "header_weight": 0.005,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.004596
+      },
+      {
+        "pool": 5,
+        "rrf_k": 60,
+        "header_weight": 0.01,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.009193
+      },
+      {
+        "pool": 5,
+        "rrf_k": 60,
+        "header_weight": 0.02,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.018386
+      },
+      {
+        "pool": 5,
+        "rrf_k": 60,
+        "header_weight": 0.03,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.027579
+      },
+      {
+        "pool": 5,
+        "rrf_k": 60,
+        "header_weight": 0.05,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.045965
+      },
+      {
+        "pool": 5,
+        "rrf_k": 100,
+        "header_weight": 0.0,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9952,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.0
+      },
+      {
+        "pool": 5,
+        "rrf_k": 100,
+        "header_weight": 0.002,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.001839
+      },
+      {
+        "pool": 5,
+        "rrf_k": 100,
+        "header_weight": 0.005,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.004596
+      },
+      {
+        "pool": 5,
+        "rrf_k": 100,
+        "header_weight": 0.01,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.009193
+      },
+      {
+        "pool": 5,
+        "rrf_k": 100,
+        "header_weight": 0.02,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.018386
+      },
+      {
+        "pool": 5,
+        "rrf_k": 100,
+        "header_weight": 0.03,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.027579
+      },
+      {
+        "pool": 5,
+        "rrf_k": 100,
+        "header_weight": 0.05,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.045965
+      },
+      {
+        "pool": 10,
+        "rrf_k": 20,
+        "header_weight": 0.0,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9952,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.095068,
+        "mean_top_bonus": 0.0
+      },
+      {
+        "pool": 10,
+        "rrf_k": 20,
+        "header_weight": 0.002,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9964,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.095068,
+        "mean_top_bonus": 0.001831
+      },
+      {
+        "pool": 10,
+        "rrf_k": 20,
+        "header_weight": 0.005,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.004596
+      },
+      {
+        "pool": 10,
+        "rrf_k": 20,
+        "header_weight": 0.01,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.009193
+      },
+      {
+        "pool": 10,
+        "rrf_k": 20,
+        "header_weight": 0.02,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.018386
+      },
+      {
+        "pool": 10,
+        "rrf_k": 20,
+        "header_weight": 0.03,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.027579
+      },
+      {
+        "pool": 10,
+        "rrf_k": 20,
+        "header_weight": 0.05,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.045965
+      },
+      {
+        "pool": 10,
+        "rrf_k": 60,
+        "header_weight": 0.0,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9952,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.032766,
+        "mean_top_bonus": 0.0
+      },
+      {
+        "pool": 10,
+        "rrf_k": 60,
+        "header_weight": 0.002,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.001839
+      },
+      {
+        "pool": 10,
+        "rrf_k": 60,
+        "header_weight": 0.005,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.004596
+      },
+      {
+        "pool": 10,
+        "rrf_k": 60,
+        "header_weight": 0.01,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.009193
+      },
+      {
+        "pool": 10,
+        "rrf_k": 60,
+        "header_weight": 0.02,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.018386
+      },
+      {
+        "pool": 10,
+        "rrf_k": 60,
+        "header_weight": 0.03,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.027579
+      },
+      {
+        "pool": 10,
+        "rrf_k": 60,
+        "header_weight": 0.05,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.045965
+      },
+      {
+        "pool": 10,
+        "rrf_k": 100,
+        "header_weight": 0.0,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9952,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.0
+      },
+      {
+        "pool": 10,
+        "rrf_k": 100,
+        "header_weight": 0.002,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.001839
+      },
+      {
+        "pool": 10,
+        "rrf_k": 100,
+        "header_weight": 0.005,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.004596
+      },
+      {
+        "pool": 10,
+        "rrf_k": 100,
+        "header_weight": 0.01,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.009193
+      },
+      {
+        "pool": 10,
+        "rrf_k": 100,
+        "header_weight": 0.02,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.018386
+      },
+      {
+        "pool": 10,
+        "rrf_k": 100,
+        "header_weight": 0.03,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.027579
+      },
+      {
+        "pool": 10,
+        "rrf_k": 100,
+        "header_weight": 0.05,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.045965
+      },
+      {
+        "pool": 15,
+        "rrf_k": 20,
+        "header_weight": 0.0,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9952,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.095068,
+        "mean_top_bonus": 0.0
+      },
+      {
+        "pool": 15,
+        "rrf_k": 20,
+        "header_weight": 0.002,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9964,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.095068,
+        "mean_top_bonus": 0.001831
+      },
+      {
+        "pool": 15,
+        "rrf_k": 20,
+        "header_weight": 0.005,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.004596
+      },
+      {
+        "pool": 15,
+        "rrf_k": 20,
+        "header_weight": 0.01,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.009193
+      },
+      {
+        "pool": 15,
+        "rrf_k": 20,
+        "header_weight": 0.02,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.018386
+      },
+      {
+        "pool": 15,
+        "rrf_k": 20,
+        "header_weight": 0.03,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.027579
+      },
+      {
+        "pool": 15,
+        "rrf_k": 20,
+        "header_weight": 0.05,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.045965
+      },
+      {
+        "pool": 15,
+        "rrf_k": 60,
+        "header_weight": 0.0,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9952,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.032766,
+        "mean_top_bonus": 0.0
+      },
+      {
+        "pool": 15,
+        "rrf_k": 60,
+        "header_weight": 0.002,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.001839
+      },
+      {
+        "pool": 15,
+        "rrf_k": 60,
+        "header_weight": 0.005,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.004596
+      },
+      {
+        "pool": 15,
+        "rrf_k": 60,
+        "header_weight": 0.01,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.009193
+      },
+      {
+        "pool": 15,
+        "rrf_k": 60,
+        "header_weight": 0.02,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.018386
+      },
+      {
+        "pool": 15,
+        "rrf_k": 60,
+        "header_weight": 0.03,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.027579
+      },
+      {
+        "pool": 15,
+        "rrf_k": 60,
+        "header_weight": 0.05,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.045965
+      },
+      {
+        "pool": 15,
+        "rrf_k": 100,
+        "header_weight": 0.0,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9952,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.0
+      },
+      {
+        "pool": 15,
+        "rrf_k": 100,
+        "header_weight": 0.002,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.001839
+      },
+      {
+        "pool": 15,
+        "rrf_k": 100,
+        "header_weight": 0.005,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.004596
+      },
+      {
+        "pool": 15,
+        "rrf_k": 100,
+        "header_weight": 0.01,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.009193
+      },
+      {
+        "pool": 15,
+        "rrf_k": 100,
+        "header_weight": 0.02,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.018386
+      },
+      {
+        "pool": 15,
+        "rrf_k": 100,
+        "header_weight": 0.03,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.027579
+      },
+      {
+        "pool": 15,
+        "rrf_k": 100,
+        "header_weight": 0.05,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.045965
+      },
+      {
+        "pool": 20,
+        "rrf_k": 20,
+        "header_weight": 0.0,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9952,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.095068,
+        "mean_top_bonus": 0.0
+      },
+      {
+        "pool": 20,
+        "rrf_k": 20,
+        "header_weight": 0.002,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9964,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.095068,
+        "mean_top_bonus": 0.001831
+      },
+      {
+        "pool": 20,
+        "rrf_k": 20,
+        "header_weight": 0.005,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.004596
+      },
+      {
+        "pool": 20,
+        "rrf_k": 20,
+        "header_weight": 0.01,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.009193
+      },
+      {
+        "pool": 20,
+        "rrf_k": 20,
+        "header_weight": 0.02,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.018386
+      },
+      {
+        "pool": 20,
+        "rrf_k": 20,
+        "header_weight": 0.03,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.027579
+      },
+      {
+        "pool": 20,
+        "rrf_k": 20,
+        "header_weight": 0.05,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.095056,
+        "mean_top_bonus": 0.045965
+      },
+      {
+        "pool": 20,
+        "rrf_k": 60,
+        "header_weight": 0.0,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9952,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.032766,
+        "mean_top_bonus": 0.0
+      },
+      {
+        "pool": 20,
+        "rrf_k": 60,
+        "header_weight": 0.002,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.001839
+      },
+      {
+        "pool": 20,
+        "rrf_k": 60,
+        "header_weight": 0.005,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.004596
+      },
+      {
+        "pool": 20,
+        "rrf_k": 60,
+        "header_weight": 0.01,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.009193
+      },
+      {
+        "pool": 20,
+        "rrf_k": 60,
+        "header_weight": 0.02,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.018386
+      },
+      {
+        "pool": 20,
+        "rrf_k": 60,
+        "header_weight": 0.03,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.027579
+      },
+      {
+        "pool": 20,
+        "rrf_k": 60,
+        "header_weight": 0.05,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.032764,
+        "mean_top_bonus": 0.045965
+      },
+      {
+        "pool": 20,
+        "rrf_k": 100,
+        "header_weight": 0.0,
+        "recall_at_1_pct": 99.29,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9952,
+        "misses_count": 1,
+        "misses": [
+          "ADANIENT"
+        ],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.0
+      },
+      {
+        "pool": 20,
+        "rrf_k": 100,
+        "header_weight": 0.002,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.001839
+      },
+      {
+        "pool": 20,
+        "rrf_k": 100,
+        "header_weight": 0.005,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.004596
+      },
+      {
+        "pool": 20,
+        "rrf_k": 100,
+        "header_weight": 0.01,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.009193
+      },
+      {
+        "pool": 20,
+        "rrf_k": 100,
+        "header_weight": 0.02,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.018386
+      },
+      {
+        "pool": 20,
+        "rrf_k": 100,
+        "header_weight": 0.03,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.027579
+      },
+      {
+        "pool": 20,
+        "rrf_k": 100,
+        "header_weight": 0.05,
+        "recall_at_1_pct": 100.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 1.0,
+        "misses_count": 0,
+        "misses": [],
+        "mean_top_rrf": 0.019794,
+        "mean_top_bonus": 0.045965
+      }
+    ]
+  },
+  "noisy_short_name_regime": {
+    "description": "Strips Ltd/Limited/India from equity names and - Direct Plan - Growth from mutual fund names, mimicking casual investor queries.",
+    "exact_lookup_baseline": {
+      "exact_symbol_or_code_r1_pct": 15.71,
+      "exact_canonical_name_r1_pct": 2.14,
+      "unique_alias_substring_r1_pct": 90.71
+    },
+    "dense_only": {
+      "recall_at_1_pct": 90.0,
+      "recall_at_3_pct": 98.57,
+      "mrr": 0.944,
+      "misses_count": 14,
+      "misses": [
+        "ADANIENT",
+        "BAJFINANCE",
+        "HDFCAMC",
+        "M&M",
+        "PFC",
+        "ENRIN",
+        "SBIN",
+        "TATACAP",
+        "TMCV",
+        "149250",
+        "149868",
+        "147666",
+        "140175",
+        "118617"
+      ]
+    },
+    "bm25_only": {
+      "recall_at_1_pct": 95.71,
+      "recall_at_3_pct": 98.57,
+      "mrr": 0.9738,
+      "misses_count": 6,
+      "misses": [
+        "AXISBANK",
+        "BAJFINANCE",
+        "ICICIBANK",
+        "TATACAP",
+        "TMCV",
+        "VEDL"
+      ]
+    },
+    "hybrid_weight_sweep_pool15_k60": [
+      {
+        "pool": 15,
+        "rrf_k": 60,
+        "header_weight": 0.0,
+        "recall_at_1_pct": 95.0,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9738,
+        "misses_count": 7,
+        "misses": [
+          "BAJFINANCE",
+          "M&M",
+          "ENRIN",
+          "SBIN",
+          "TMCV",
+          "149250",
+          "147666"
+        ],
+        "mean_top_rrf": 0.03274,
+        "mean_top_bonus": 0.0
+      },
+      {
+        "pool": 15,
+        "rrf_k": 60,
+        "header_weight": 0.002,
+        "recall_at_1_pct": 97.14,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9857,
+        "misses_count": 4,
+        "misses": [
+          "BAJFINANCE",
+          "M&M",
+          "TMCV",
+          "149250"
+        ],
+        "mean_top_rrf": 0.03274,
+        "mean_top_bonus": 0.001127
+      },
+      {
+        "pool": 15,
+        "rrf_k": 60,
+        "header_weight": 0.005,
+        "recall_at_1_pct": 97.86,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9893,
+        "misses_count": 3,
+        "misses": [
+          "M&M",
+          "TMCV",
+          "149250"
+        ],
+        "mean_top_rrf": 0.032737,
+        "mean_top_bonus": 0.002825
+      },
+      {
+        "pool": 15,
+        "rrf_k": 60,
+        "header_weight": 0.01,
+        "recall_at_1_pct": 97.86,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9893,
+        "misses_count": 3,
+        "misses": [
+          "M&M",
+          "TMCV",
+          "149250"
+        ],
+        "mean_top_rrf": 0.032737,
+        "mean_top_bonus": 0.00565
+      },
+      {
+        "pool": 15,
+        "rrf_k": 60,
+        "header_weight": 0.02,
+        "recall_at_1_pct": 97.86,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9893,
+        "misses_count": 3,
+        "misses": [
+          "M&M",
+          "TMCV",
+          "149250"
+        ],
+        "mean_top_rrf": 0.032737,
+        "mean_top_bonus": 0.011299
+      },
+      {
+        "pool": 15,
+        "rrf_k": 60,
+        "header_weight": 0.03,
+        "recall_at_1_pct": 97.86,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9893,
+        "misses_count": 3,
+        "misses": [
+          "M&M",
+          "TMCV",
+          "149250"
+        ],
+        "mean_top_rrf": 0.032737,
+        "mean_top_bonus": 0.016949
+      },
+      {
+        "pool": 15,
+        "rrf_k": 60,
+        "header_weight": 0.05,
+        "recall_at_1_pct": 97.86,
+        "recall_at_3_pct": 100.0,
+        "mrr": 0.9893,
+        "misses_count": 3,
+        "misses": [
+          "M&M",
+          "TMCV",
+          "149250"
+        ],
+        "mean_top_rrf": 0.032737,
+        "mean_top_bonus": 0.028248
+      }
+    ]
+  },
+  "fund_150677_current_chroma_diagnostic": {
+    "query": "latest NAV 1 year 3 year CAGR returns SBI Nifty Smallcap 250 Index Fund - Direct Plan - Growth",
+    "dense_top5": [
+      {
+        "symbol": "150677",
+        "score": 0.7284
+      },
+      {
+        "symbol": "150673",
+        "score": 0.6995
+      },
+      {
+        "symbol": "149447",
+        "score": 0.6892
+      },
+      {
+        "symbol": "151727",
+        "score": 0.6861
+      },
+      {
+        "symbol": "149283",
+        "score": 0.6814
+      }
+    ],
+    "bm25_top5": [
+      {
+        "symbol": "150677",
+        "score": 35.4828
+      },
+      {
+        "symbol": "150892",
+        "score": 29.3501
+      },
+      {
+        "symbol": "151727",
+        "score": 29.2466
+      },
+      {
+        "symbol": "149283",
+        "score": 29.1439
+      },
+      {
+        "symbol": "147623",
+        "score": 29.1439
+      }
+    ],
+    "hybrid_top5": [
+      {
+        "symbol": "150677",
+        "score": 0.054215
+      },
+      {
+        "symbol": "151727",
+        "score": 0.048641
+      },
+      {
+        "symbol": "150892",
+        "score": 0.048197
+      },
+      {
+        "symbol": "149283",
+        "score": 0.048152
+      },
+      {
+        "symbol": "147623",
+        "score": 0.047233
+      }
+    ]
+  }
+}

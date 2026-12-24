@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Front Matter</title>
+<style>
+@page {
+    size: A4 portrait;
+    margin: 2.5cm 2.0cm 2.5cm 3.0cm;
+    @bottom-center {
+        content: counter(page, lower-roman);
+        font-family: "Times New Roman", Times, serif;
+        font-size: 12pt;
+        color: #000000;
+        vertical-align: middle;
+    }
+}
+@page :first {
+    @bottom-center { content: ""; }
+}
+
+* { box-sizing: border-box; }
+body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    line-height: 1.5;
+    color: #000000;
+    margin: 0;
+    padding: 0;
+    text-align: justify;
+}
+.cover-page {
+    height: 24.5cm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    padding: 2.0cm 0.5cm 1.5cm 0.5cm;
+    page-break-after: always;
+}
+.cover-title {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16pt;
+    font-weight: bold;
+    line-height: 1.5;
+    text-align: center;
+    margin-top: 2.0cm;
+    max-width: 92%;
+}
+.cover-student {
+    font-size: 13pt;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.6;
+}
+.cover-report {
+    font-size: 13pt;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.6;
+}
+.cover-date {
+    font-size: 12pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.5;
+}
+.front-section {
+    page-break-before: always;
+}
+.front-heading {
+    font-size: 12pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 0 0 18pt 0;
+    page-break-after: avoid;
+}
+.chapter-start {
+    page-break-before: always;
+}
+.chapter-first {
+    page-break-before: auto;
+}
+.ch-num {
+    font-size: 12pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 0 0 18pt 0;
+    page-break-after: avoid;
+}
+.ch-title {
+    font-size: 12pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 0 0 18pt 0;
+    page-break-after: avoid;
+}
+.h-lvl1 {
+    font-size: 12pt;
+    font-weight: bold;
+    text-align: left;
+    margin: 18pt 0 18pt 0;
+    page-break-after: avoid;
+}
+.h-lvl2 {
+    font-size: 12pt;
+    font-weight: bold;
+    text-align: left;
+    margin: 18pt 0 18pt 0;
+    page-break-after: avoid;
+}
+.h-lvl3 {
+    font-size: 12pt;
+    font-weight: bold;
+    text-align: left;
+    margin: 18pt 0 18pt 1.90cm;
+    page-break-after: avoid;
+}
+p {
+    margin: 0 0 9pt 0;
+    text-indent: 1.27cm;
+    line-height: 1.5;
+    font-size: 12pt;
+}
+p.no-indent {
+    text-indent: 0;
+}
+ul.tpl-list, ol.tpl-list {
+    margin: 0 0 12pt 0.63cm;
+    padding-left: 0.64cm;
+    font-size: 12pt;
+    line-height: 1.5;
+}
+ul.tpl-list li, ol.tpl-list li {
+    margin-bottom: 6pt;
+    padding-left: 0;
+    text-align: justify;
+}
+ul.tpl-list { list-style-type: disc; }
+table.acad-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14pt 0 18pt 0;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 10pt;
+    line-height: 1.35;
+    break-inside: avoid;
+}
+table.acad-tbl caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: bold;
+    font-size: 11pt;
+    margin-bottom: 6pt;
+    line-height: 1.4;
+}
+table.acad-tbl th, table.acad-tbl td {
+    border-top: 1px solid #000000;
+    border-bottom: 1px solid #000000;
+    padding: 4.5pt 5.5pt;
+    text-align: left;
+    vertical-align: top;
+}
+table.acad-tbl thead th {
+    border-top: 1.5px solid #000000;
+    border-bottom: 1.5px solid #000000;
+    font-weight: bold;
+}
+table.acad-tbl tbody tr:last-child td, table.acad-tbl tbody tr:last-child th {
+    border-bottom: 1.5px solid #000000;
+}
+.num { text-align: right !important; font-variant-numeric: tabular-nums; }
+.fig-wrap {
+    margin: 10pt 0 12pt 0;
+    text-align: center;
+    break-inside: avoid;
+}
+.fig-wrap img {
+    max-width: 100%;
+    max-height: 8.4cm;
+    height: auto;
+    display: block;
+    margin: 0 auto 5pt auto;
+}
+.fig-cap {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 11pt;
+    line-height: 1.4;
+    text-align: left;
+}
+.eq-block {
+    margin: 12pt 0 12pt 0;
+    padding: 8pt 12pt;
+    border-top: 1px solid #000000;
+    border-bottom: 1px solid #000000;
+    text-align: center;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    break-inside: avoid;
+}
+.verbatim-quote {
+    margin: 8pt 0 10pt 1.27cm;
+    padding: 6pt 10pt;
+    border-left: 2px solid #000000;
+    font-size: 11pt;
+    line-height: 1.45;
+    text-align: justify;
+    break-inside: avoid;
+}
+pre.prompt-box {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.35;
+    border: 1px solid #000000;
+    padding: 8pt;
+    margin: 6pt 0 12pt 0;
+    white-space: pre-wrap;
+    text-align: left;
+    break-inside: avoid;
+}
+code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+}
+.toc-row {
+    display: flex;
+    align-items: flex-end;
+    font-size: 12pt;
+    line-height: 1.5;
+    text-align: left;
+    margin-bottom: 4pt;
+}
+.toc-ch { font-weight: bold; margin-top: 6pt; }
+.toc-l1 { padding-left: 0.63cm; }
+.toc-l2 { padding-left: 1.27cm; }
+.toc-l3 { padding-left: 1.90cm; }
+.toc-dots {
+    flex: 1;
+    border-bottom: 1px dotted #000000;
+    margin: 0 6pt 4pt 6pt;
+    min-width: 14pt;
+}
+.toc-pg {
+    white-space: nowrap;
+}
+.abbr-row {
+    display: flex;
+    align-items: baseline;
+    font-size: 12pt;
+    line-height: 1.20;
+    text-align: left;
+    margin-bottom: 1pt;
+}
+.abbr-key {
+    width: 3.6cm;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+.ref-item,
+.dataset-item {
+    padding-left: 1.27cm;
+    text-indent: -1.27cm;
+    margin: 0 0 9pt 0;
+    font-size: 12pt;
+    line-height: 1.5;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.ref-subhead {
+    font-size: 12pt;
+    font-weight: bold;
+    line-height: 1.5;
+    text-align: left;
+    margin: 16pt 0 8pt 0;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+a {
+    color: #0563c1;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER / TITLE PAGE (unnumbered i) ==================== -->
+<section class="cover-page">
+  <div class="cover-title">
+    Grounding the Explanation: A Retrieval-Augmented Approach to Reducing Factual Hallucination in AI-Generated Investment Summaries for Indian Retail Investors
+  </div>
+
+  <div class="cover-student">
+    Prakhar Katyayan<br>
+    <span style="font-weight:normal;font-size:12pt;">Supervisor: Shubham K Gupta</span>
+  </div>
+
+  <div class="cover-report">
+    Final Thesis Report<br>
+    <span style="font-weight:normal;font-size:12pt;">Master of Science (MSc) &bull; Liverpool John Moores University (upGrad Cohort C29)</span>
+  </div>
+
+  <div class="cover-date">DECEMBER 2026</div>
+</section>
+
+<!-- ==================== DEDICATION ==================== -->
+<section class="front-section">
+  <div class="front-heading">DEDICATION</div>
+  <p>To my family and mentors, for their patience, encouragement, and support throughout this degree and the long hours spent completing this research.</p>
+</section>
+
+<!-- ==================== ACKNOWLEDGEMENTS ==================== -->
+<section class="front-section">
+  <div class="front-heading">ACKNOWLEDGEMENTS</div>
+  <p>I thank my academic supervisor, Shubham K Gupta, for steady feedback from initial proposal design through the final statistical checks and writing revisions. I am also grateful to the faculty and support staff of Liverpool John Moores University and upGrad Cohort C29 for constructive reviews along the way.</p>
+  <p>Thanks as well to the teams behind open-source local model tooling and Indian exchange and mutual-fund data portals, whose public disclosures made a transparent, offline benchmark possible.</p>
+</section>
+
+<!-- ==================== ABSTRACT ==================== -->
+<section class="front-section">
+  <div class="front-heading">ABSTRACT</div>
+  <p>Indian retail investors increasingly query small local language models for investment summaries, where fluent prose often conceals numerical mistakes in filings denominated in INR per Crore. Using quantized <code>llama3.2:3b</code> inside 2.58&nbsp;GB of measured Apple Silicon resident RAM at zero temperature, this thesis benchmarks Prompt-Only prompting with non-guessing rules (System&nbsp;A), symbol-filtered Vector RAG over raw floats (System&nbsp;B), and an unfiltered Hybrid Reciprocal Rank Fusion pipeline pairing top-level 2-2-3 Indian-comma anchors with a chunk-grounded two-pass verify-regenerate loop and attribution/disclaimer rules (System&nbsp;C) across 140 NIFTY 100 equities and AMFI Direct Growth funds (519 non-null reference slots).</p>
+  <p>Prompt-Only generation collapsed to 0.71% mean Reference-Grounded Slot Accuracy (FFS; 332 invented claims, 182 abstentions). Vector RAG reached 98.21% overall (100.00% on mutual funds), but suffered 10 multi-order decimal collapses across five mega-cap equities. System&nbsp;C resolved all equity shifts cleanly (99.76% per-asset FFS; 99.81% across 519 claims; exploratory C&nbsp;&gt;&nbsp;B exact Wilcoxon <em>p</em>&nbsp;=&nbsp;0.0313; exact Sign test <em>p</em>&nbsp;=&nbsp;0.1094; claim McNemar <em>p</em>&nbsp;=&nbsp;0.0059), reaching 97.86% explicit attribution and 98.57% non-advice disclaimers alongside a 100.0% binary agreement extractor audit across 387 inspected slots. Factorial ablations reveal that isolating scalars inside top-level anchor blocks rescues 5/5 mega-cap collapses (100.0%) even without commas, whereas commas alone rescue 0/5; noisy-query sweeps confirm hybrid retrieval robustness down to weight 0.002; and a disjoint 35-asset NIFTY Midcap 150 plus AMFI holdout inside a 175-document index achieves 100.00% Hybrid Recall@1 and 100.00% System&nbsp;C FFS against 94.29% for unfiltered Dense RAG.</p>
+</section>
+
+<!-- ==================== TABLE OF CONTENTS ==================== -->
+<section class="front-section">
+  <div class="front-heading">TABLE OF CONTENTS</div>
+  <div class="toc-row toc-ch"><span>DEDICATION</span><span class="toc-dots"></span><span class="toc-pg">ii</span></div>
+<div class="toc-row toc-ch"><span>ACKNOWLEDGEMENTS</span><span class="toc-dots"></span><span class="toc-pg">iii</span></div>
+<div class="toc-row toc-ch"><span>ABSTRACT</span><span class="toc-dots"></span><span class="toc-pg">iv</span></div>
+<div class="toc-row toc-ch"><span>LIST OF TABLES</span><span class="toc-dots"></span><span class="toc-pg">viii</span></div>
+<div class="toc-row toc-ch"><span>LIST OF FIGURES</span><span class="toc-dots"></span><span class="toc-pg">ix</span></div>
+<div class="toc-row toc-ch"><span>LIST OF ABBREVIATIONS</span><span class="toc-dots"></span><span class="toc-pg">x</span></div>
+<div class="toc-row toc-ch"><span>CHAPTER 1: INTRODUCTION</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l1"><span>1.1 Background of the Study</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l1"><span>1.2 Problem Statement</span><span class="toc-dots"></span><span class="toc-pg">2</span></div>
+<div class="toc-row toc-l1"><span>1.3 Aim and Objectives</span><span class="toc-dots"></span><span class="toc-pg">2</span></div>
+<div class="toc-row toc-l1"><span>1.4 Research Questions</span><span class="toc-dots"></span><span class="toc-pg">3</span></div>
+<div class="toc-row toc-l1"><span>1.5 Scope of the Study</span><span class="toc-dots"></span><span class="toc-pg">3</span></div>
+<div class="toc-row toc-l1"><span>1.6 Significance of the Study</span><span class="toc-dots"></span><span class="toc-pg">4</span></div>
+<div class="toc-row toc-l1"><span>1.7 Structure of the Study</span><span class="toc-dots"></span><span class="toc-pg">4</span></div>
+<div class="toc-row toc-ch"><span>CHAPTER 2: LITERATURE REVIEW</span><span class="toc-dots"></span><span class="toc-pg">5</span></div>
+<div class="toc-row toc-l1"><span>2.1 Introduction</span><span class="toc-dots"></span><span class="toc-pg">5</span></div>
+<div class="toc-row toc-l1"><span>2.2 Hallucination Taxonomies, Sub-Word Numeracy and Claim-Level Evaluation</span><span class="toc-dots"></span><span class="toc-pg">5</span></div>
+<div class="toc-row toc-l2"><span>2.2.1 Numerical Representation and Sub-Word Tokenization Fragility</span><span class="toc-dots"></span><span class="toc-pg">5</span></div>
+<div class="toc-row toc-l2"><span>2.2.2 Atomic Claim Decomposition and Evaluator Biases</span><span class="toc-dots"></span><span class="toc-pg">6</span></div>
+<div class="toc-row toc-l1"><span>2.3 Retrieval-Augmented Generation, Sparse-Dense Geometry and Hybrid Fusion</span><span class="toc-dots"></span><span class="toc-pg">7</span></div>
+<div class="toc-row toc-l1"><span>2.4 Self-Correction Loops, Corrective Verification and Meta-Benchmarks</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l1"><span>2.5 Financial LLMs, Tabular Verification and Indian Regulatory Context</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l1"><span>2.6 Related Research Publications Comparison</span><span class="toc-dots"></span><span class="toc-pg">9</span></div>
+<div class="toc-row toc-l1"><span>2.7 Discussion</span><span class="toc-dots"></span><span class="toc-pg">10</span></div>
+<div class="toc-row toc-l1"><span>2.8 Summary</span><span class="toc-dots"></span><span class="toc-pg">11</span></div>
+<div class="toc-row toc-ch"><span>CHAPTER 3: RESEARCH METHODOLOGY</span><span class="toc-dots"></span><span class="toc-pg">12</span></div>
+<div class="toc-row toc-l1"><span>3.1 Introduction</span><span class="toc-dots"></span><span class="toc-pg">12</span></div>
+<div class="toc-row toc-l1"><span>3.2 Research Methodology</span><span class="toc-dots"></span><span class="toc-pg">12</span></div>
+<div class="toc-row toc-l2"><span>3.2.1 Data Selection, Investment Contexts and Screening Funnel</span><span class="toc-dots"></span><span class="toc-pg">12</span></div>
+<div class="toc-row toc-l2"><span>3.2.2 Data Pre-processing and Deterministic Ingestion Pipelines</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l2"><span>3.2.3 Data Transformation and Dual Lexical-Dense Indexing</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l2"><span>3.2.4 Proposed Hybrid RRF Retrieval and Indian-Comma Normalization</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l2"><span>3.2.5 Corrective Verification and Two-Pass Verify-Regenerate Loop</span><span class="toc-dots"></span><span class="toc-pg">15</span></div>
+<div class="toc-row toc-l2"><span>3.2.6 Anchored Evaluation Metrics and Statistical Testing</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l3"><span>3.2.6.1 Financial Faithfulness Score and Error Taxonomy</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l3"><span>3.2.6.2 Fixed Denominator Rationale and Deterministic Audit</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l3"><span>3.2.6.3 Dispersion, Contingency Tests and Sensitivity Protocol</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l1"><span>3.3 Experimental Architecture, Confounder Control and Proposal Reconciliation</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l1"><span>3.4 Software Architecture, Automated Tests and Validity Controls</span><span class="toc-dots"></span><span class="toc-pg">19</span></div>
+<div class="toc-row toc-l1"><span>3.5 Summary</span><span class="toc-dots"></span><span class="toc-pg">21</span></div>
+<div class="toc-row toc-ch"><span>CHAPTER 4: ANALYSIS</span><span class="toc-dots"></span><span class="toc-pg">22</span></div>
+<div class="toc-row toc-l1"><span>4.1 Introduction</span><span class="toc-dots"></span><span class="toc-pg">22</span></div>
+<div class="toc-row toc-l1"><span>4.2 Dataset Description and Distributional Properties</span><span class="toc-dots"></span><span class="toc-pg">22</span></div>
+<div class="toc-row toc-l2"><span>4.2.1 Univariate Financial Distributions and Structural Edge Cases</span><span class="toc-dots"></span><span class="toc-pg">24</span></div>
+<div class="toc-row toc-l1"><span>4.3 Data Preparation and Numerical Tokenization Mechanics</span><span class="toc-dots"></span><span class="toc-pg">25</span></div>
+<div class="toc-row toc-l1"><span>4.4 Exploratory Open-Corpus Retrieval Analysis</span><span class="toc-dots"></span><span class="toc-pg">27</span></div>
+<div class="toc-row toc-l2"><span>4.4.1 RRF Parameter Sensitivity and Short-Query Disambiguation</span><span class="toc-dots"></span><span class="toc-pg">29</span></div>
+<div class="toc-row toc-l1"><span>4.5 Summary</span><span class="toc-dots"></span><span class="toc-pg">30</span></div>
+<div class="toc-row toc-ch"><span>CHAPTER 5: RESULTS AND DISCUSSIONS</span><span class="toc-dots"></span><span class="toc-pg">31</span></div>
+<div class="toc-row toc-l1"><span>5.1 Introduction</span><span class="toc-dots"></span><span class="toc-pg">31</span></div>
+<div class="toc-row toc-l1"><span>5.2 Three-System Cohort Faithfulness and Non-Parametric Dispersion</span><span class="toc-dots"></span><span class="toc-pg">31</span></div>
+<div class="toc-row toc-l1"><span>5.3 Claim-Level Error Taxonomy, Metric Matrix and Contingency Tests</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l2"><span>5.3.1 Metric-Wise Breakdown and Contingency Significance</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l1"><span>5.4 Matched-Length Distractor Control and Cross-Entity Leakage</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l2"><span>5.4.1 Cross-Entity Numerical Contamination Evidence</span><span class="toc-dots"></span><span class="toc-pg">37</span></div>
+<div class="toc-row toc-l1"><span>5.5 Mega-Cap Scale-Shift Rescue and Tolerance Sensitivity</span><span class="toc-dots"></span><span class="toc-pg">37</span></div>
+<div class="toc-row toc-l2"><span>5.5.1 Tolerance Sensitivity Sweep (ε = ±0.1% to ±2.0%)</span><span class="toc-dots"></span><span class="toc-pg">39</span></div>
+<div class="toc-row toc-l1"><span>5.6 Critical Discussion and Forensic Error Analysis</span><span class="toc-dots"></span><span class="toc-pg">40</span></div>
+<div class="toc-row toc-l2"><span>5.6.1 Parametric Abstention Calibration Failure in SLMs</span><span class="toc-dots"></span><span class="toc-pg">40</span></div>
+<div class="toc-row toc-l2"><span>5.6.2 Indian Lakh/Crore Scale Collapse and Differential Context Behaviour</span><span class="toc-dots"></span><span class="toc-pg">1</span></div>
+<div class="toc-row toc-l2"><span>5.6.3 Pass-2 Sign-Erasure Recovery, Isolator Check and AMFI 150677 Audit</span><span class="toc-dots"></span><span class="toc-pg">41</span></div>
+<div class="toc-row toc-l2"><span>5.6.4 Disclaimer Omissions, Null-Slot Hallucinations (IDEA) and Chunk Probes</span><span class="toc-dots"></span><span class="toc-pg">42</span></div>
+<div class="toc-row toc-l2"><span>5.6.5 Local Inference Latency and Token Economics</span><span class="toc-dots"></span><span class="toc-pg">43</span></div>
+<div class="toc-row toc-l1"><span>5.7 Stratified Extractor Validation Audit (105 Outputs, 387 Slots)</span><span class="toc-dots"></span><span class="toc-pg">43</span></div>
+<div class="toc-row toc-l1"><span>5.8 Factorial Component Ablation and Out-of-Sample Holdout (N = 35)</span><span class="toc-dots"></span><span class="toc-pg">44</span></div>
+<div class="toc-row toc-l1"><span>5.9 Summary</span><span class="toc-dots"></span><span class="toc-pg">46</span></div>
+<div class="toc-row toc-ch"><span>CHAPTER 6: CONCLUSIONS AND RECOMMENDATIONS</span><span class="toc-dots"></span><span class="toc-pg">47</span></div>
+<div class="toc-row toc-l1"><span>6.1 Introduction</span><span class="toc-dots"></span><span class="toc-pg">47</span></div>
+<div class="toc-row toc-l1"><span>6.2 Research-Question Synthesis and Proposal-Prediction Closure</span><span class="toc-dots"></span><span class="toc-pg">47</span></div>
+<div class="toc-row toc-l1"><span>6.3 Contribution to Knowledge and Operational Deployment Checklist</span><span class="toc-dots"></span><span class="toc-pg">48</span></div>
+<div class="toc-row toc-l1"><span>6.4 Scope Limitations and Future Recommendations</span><span class="toc-dots"></span><span class="toc-pg">49</span></div>
+<div class="toc-row toc-ch"><span>REFERENCES</span><span class="toc-dots"></span><span class="toc-pg">51</span></div>
+<div class="toc-row toc-ch"><span>APPENDIX A: RESEARCH PROPOSAL</span><span class="toc-dots"></span><span class="toc-pg">59</span></div>
+<div class="toc-row toc-ch"><span>APPENDIX B: ETHICS FORMS AND DATA GOVERNANCE</span><span class="toc-dots"></span><span class="toc-pg">60</span></div>
+<div class="toc-row toc-ch"><span>APPENDIX C: VERBATIM PROMPTS, TELEMETRY AND CODEBASE MAPPING</span><span class="toc-dots"></span><span class="toc-pg">61</span></div>
+</section>
+
+<!-- ==================== LIST OF TABLES ==================== -->
+<section class="front-section">
+  <div class="front-heading">LIST OF TABLES</div>
+  <div class="toc-row"><span>Table 2.1: Comparative Numeracy, Factuality and Financial QA Frameworks</span><span class="toc-dots"></span><span class="toc-pg">10</span></div>
+<div class="toc-row"><span>Table 3.1: Deterministic Multi-Asset Data Acquisition and Filtering Funnel</span><span class="toc-dots"></span><span class="toc-pg">13</span></div>
+<div class="toc-row"><span>Table 3.2: Reconciliation Between Research Proposal and Final Implementation</span><span class="toc-dots"></span><span class="toc-pg">19</span></div>
+<div class="toc-row"><span>Table 3.3: Production Codebase Architecture and Unit Test Map</span><span class="toc-dots"></span><span class="toc-pg">20</span></div>
+<div class="toc-row"><span>Table 3.4: Threats to Experimental Validity and Engineering Mitigations</span><span class="toc-dots"></span><span class="toc-pg">21</span></div>
+<div class="toc-row"><span>Table 4.1: Verified Multi-Asset Financial Benchmark Corpus Composition</span><span class="toc-dots"></span><span class="toc-pg">22</span></div>
+<div class="toc-row"><span>Table 4.2: NSE NIFTY 100 Equity Sector and Consolidation Scope</span><span class="toc-dots"></span><span class="toc-pg">23</span></div>
+<div class="toc-row"><span>Table 4.3: Univariate Descriptive Distribution Across Core and Auxiliary Metrics</span><span class="toc-dots"></span><span class="toc-pg">25</span></div>
+<div class="toc-row"><span>Table 4.4: Empirical cl100k_base BPE Token Splits Across Equities and Funds</span><span class="toc-dots"></span><span class="toc-pg">27</span></div>
+<div class="toc-row"><span>Table 4.5: Open-Corpus Unfiltered Retrieval Ablation (N = 140)</span><span class="toc-dots"></span><span class="toc-pg">28</span></div>
+<div class="toc-row"><span>Table 4.6: Complete Failure Breakdown of Dense and BM25 Top-1 Misses</span><span class="toc-dots"></span><span class="toc-pg">29</span></div>
+<div class="toc-row"><span>Table 4.7: RRF Parameter Sensitivity and Query-Regime Comparison (N = 140)</span><span class="toc-dots"></span><span class="toc-pg">30</span></div>
+<div class="toc-row"><span>Table 5.1: Cohort-Level FFS Mean (SD), Median (IQR), and Relative Error (%)</span><span class="toc-dots"></span><span class="toc-pg">32</span></div>
+<div class="toc-row"><span>Table 5.2: Paired Non-Parametric Tests (Exact Wilcoxon, Sign Test, McNemar, Q)</span><span class="toc-dots"></span><span class="toc-pg">33</span></div>
+<div class="toc-row"><span>Table 5.3: Claim-Level Error Decomposition, Attribution and Disclaimer Rates</span><span class="toc-dots"></span><span class="toc-pg">34</span></div>
+<div class="toc-row"><span>Table 5.4: Metric-Wise Outcome Breakdown Across Systems A, B, and C</span><span class="toc-dots"></span><span class="toc-pg">35</span></div>
+<div class="toc-row"><span>Table 5.5: Objective 4 Matched-Length Distractor & Padded Controls (N = 10)</span><span class="toc-dots"></span><span class="toc-pg">36</span></div>
+<div class="toc-row"><span>Table 5.6: Documented Distractor Cross-Entity Contamination Excerpts</span><span class="toc-dots"></span><span class="toc-pg">37</span></div>
+<div class="toc-row"><span>Table 5.7: Numerical Scale-Shift Breakdown Across NIFTY 50 Mega-Caps</span><span class="toc-dots"></span><span class="toc-pg">38</span></div>
+<div class="toc-row"><span>Table 5.8: Relative Tolerance Sensitivity Sweep Across Stored Outputs</span><span class="toc-dots"></span><span class="toc-pg">40</span></div>
+<div class="toc-row"><span>Table 5.9: System C Compute Distribution and Pass-2 Trigger Breakdown</span><span class="toc-dots"></span><span class="toc-pg">43</span></div>
+<div class="toc-row"><span>Table 5.10: Factorial Component Ablation & Negative-CAGR Prompt Isolator</span><span class="toc-dots"></span><span class="toc-pg">44</span></div>
+<div class="toc-row"><span>Table 5.11: Out-of-Sample Holdout Generalization (25 Midcap 150 + 10 MFs)</span><span class="toc-dots"></span><span class="toc-pg">45</span></div>
+<div class="toc-row"><span>Table 6.1: Closure Matrix Across Research Questions (RQ1–RQ5) and Predictions</span><span class="toc-dots"></span><span class="toc-pg">48</span></div>
+<div class="toc-row"><span>Table C.1: Prompt Architecture Specifications Across Experimental Conditions</span><span class="toc-dots"></span><span class="toc-pg">61</span></div>
+<div class="toc-row"><span>Table C.2: Worked End-to-End Trace Across RELIANCE and AMFI Scheme 150902</span><span class="toc-dots"></span><span class="toc-pg">64</span></div>
+</section>
+
+<!-- ==================== LIST OF FIGURES ==================== -->
+<section class="front-section">
+  <div class="front-heading">LIST OF FIGURES</div>
+  <div class="toc-row"><span>Figure 3.1: Experimental Pipeline and Two-Pass Verification Architecture</span><span class="toc-dots"></span><span class="toc-pg">18</span></div>
+<div class="toc-row"><span>Figure 4.1: Multi-Asset Corpus Composition and Sectoral Coverage</span><span class="toc-dots"></span><span class="toc-pg">24</span></div>
+<div class="toc-row"><span>Figure 4.2: Empirical Magnitude Error Distribution and Tokenization Hypothesis</span><span class="toc-dots"></span><span class="toc-pg">26</span></div>
+<div class="toc-row"><span>Figure 4.3: Corpus Dynamic Range and BPE Sub-Word Fragmentation Mechanics</span><span class="toc-dots"></span><span class="toc-pg">27</span></div>
+<div class="toc-row"><span>Figure 5.1: Three-System Mean FFS Across Equity and Fund Cohorts</span><span class="toc-dots"></span><span class="toc-pg">32</span></div>
+<div class="toc-row"><span>Figure 5.2: Error Decomposition, Feed Attribution and Disclaimer Presence</span><span class="toc-dots"></span><span class="toc-pg">34</span></div>
+<div class="toc-row"><span>Figure 5.3: Open-Corpus Hybrid Retrieval and Distractor Control</span><span class="toc-dots"></span><span class="toc-pg">36</span></div>
+<div class="toc-row"><span>Figure 5.4: Mega-Cap Scale-Shift Elimination and Pass-2 Repair</span><span class="toc-dots"></span><span class="toc-pg">38</span></div>
+<div class="toc-row"><span>Figure 5.5: Pass-2 Verify-Regenerate Rescues, Trigger Audit and Runtime</span><span class="toc-dots"></span><span class="toc-pg">42</span></div>
+<div class="toc-row"><span>Figure 5.6: Metric-Wise Audit Matrix and Negative 1-Year CAGR Sign Erasures</span><span class="toc-dots"></span><span class="toc-pg">42</span></div>
+<div class="toc-row"><span>Figure 5.7: Factorial Component Ablation and Unseen Midcap/AMFI Holdout</span><span class="toc-dots"></span><span class="toc-pg">45</span></div>
+</section>
+
+<!-- ==================== LIST OF ABBREVIATIONS ==================== -->
+<section class="front-section">
+  <div class="front-heading">LIST OF ABBREVIATIONS</div>
+  <div class="abbr-row"><span class="abbr-key">AMFI</span><span>Association of Mutual Funds in India</span></div>
+<div class="abbr-row"><span class="abbr-key">API</span><span>Application Programming Interface</span></div>
+<div class="abbr-row"><span class="abbr-key">BM25</span><span>Best Matching 25 (Okapi Probabilistic Retrieval)</span></div>
+<div class="abbr-row"><span class="abbr-key">BPE</span><span>Byte-Pair Encoding</span></div>
+<div class="abbr-row"><span class="abbr-key">CAGR</span><span>Compound Annual Growth Rate</span></div>
+<div class="abbr-row"><span class="abbr-key">CRAG</span><span>Corrective Retrieval-Augmented Generation</span></div>
+<div class="abbr-row"><span class="abbr-key">D/E</span><span>Debt-to-Equity Ratio</span></div>
+<div class="abbr-row"><span class="abbr-key">DPR</span><span>Dense Passage Retrieval</span></div>
+<div class="abbr-row"><span class="abbr-key">FAITH</span><span>Framework for Assessing Intrinsic Tabular Hallucinations</span></div>
+<div class="abbr-row"><span class="abbr-key">FFS</span><span>Financial Faithfulness Score</span></div>
+<div class="abbr-row"><span class="abbr-key">FinQA</span><span>Financial Numerical Reasoning Question Answering Dataset</span></div>
+<div class="abbr-row"><span class="abbr-key">HNSW</span><span>Hierarchical Navigable Small World Graph</span></div>
+<div class="abbr-row"><span class="abbr-key">IDCW</span><span>Income Distribution cum Capital Withdrawal</span></div>
+<div class="abbr-row"><span class="abbr-key">INR</span><span>Indian Rupee</span></div>
+<div class="abbr-row"><span class="abbr-key">IQR</span><span>Interquartile Range</span></div>
+<div class="abbr-row"><span class="abbr-key">ISIN</span><span>International Securities Identification Number</span></div>
+<div class="abbr-row"><span class="abbr-key">LJMU</span><span>Liverpool John Moores University</span></div>
+<div class="abbr-row"><span class="abbr-key">LLM</span><span>Large Language Model</span></div>
+<div class="abbr-row"><span class="abbr-key">MRR</span><span>Mean Reciprocal Rank</span></div>
+<div class="abbr-row"><span class="abbr-key">NAV</span><span>Net Asset Value</span></div>
+<div class="abbr-row"><span class="abbr-key">NLI</span><span>Natural Language Inference</span></div>
+<div class="abbr-row"><span class="abbr-key">NSE</span><span>National Stock Exchange of India</span></div>
+<div class="abbr-row"><span class="abbr-key">ONNX</span><span>Open Neural Network Exchange</span></div>
+<div class="abbr-row"><span class="abbr-key">P/E</span><span>Price-to-Earnings Ratio</span></div>
+<div class="abbr-row"><span class="abbr-key">PAT</span><span>Profit After Tax (Net Profit)</span></div>
+<div class="abbr-row"><span class="abbr-key">RAG</span><span>Retrieval-Augmented Generation</span></div>
+<div class="abbr-row"><span class="abbr-key">RAM</span><span>Random-Access Memory</span></div>
+<div class="abbr-row"><span class="abbr-key">RBI</span><span>Reserve Bank of India (FREE-AI Committee)</span></div>
+<div class="abbr-row"><span class="abbr-key">ROCE</span><span>Return on Capital Employed</span></div>
+<div class="abbr-row"><span class="abbr-key">ROE</span><span>Return on Equity</span></div>
+<div class="abbr-row"><span class="abbr-key">RRF</span><span>Reciprocal Rank Fusion</span></div>
+<div class="abbr-row"><span class="abbr-key">SD</span><span>Standard Deviation</span></div>
+<div class="abbr-row"><span class="abbr-key">SEBI</span><span>Securities and Exchange Board of India</span></div>
+<div class="abbr-row"><span class="abbr-key">SIP</span><span>Systematic Investment Plan</span></div>
+<div class="abbr-row"><span class="abbr-key">SLM</span><span>Small Language Model</span></div>
+<div class="abbr-row"><span class="abbr-key">TER</span><span>Total Expense Ratio</span></div>
+<div class="abbr-row"><span class="abbr-key">TTM</span><span>Trailing Twelve Months</span></div>
+<div class="abbr-row"><span class="abbr-key">ULIP</span><span>Unit Linked Insurance Plan</span></div>
+<div class="abbr-row"><span class="abbr-key">XBRL</span><span>eXtensible Business Reporting Language</span></div>
+</section>
+
+</body>
+</html>

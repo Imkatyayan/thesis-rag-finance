@@ -1,0 +1,26 @@
+Subject: Request for Final Thesis Submission Acknowledgement: Cohort C29 (Deadline: 9 December 2026)
+
+Dear Shubham K Gupta,
+
+I hope this email finds you well.
+
+I am writing to formally request your email acknowledgement for the final submission of my MSc Thesis (Cohort C29) ahead of the 9 December 2026 deadline.
+
+Thesis Title: Grounding the Explanation: A Retrieval-Augmented Approach to Reducing Factual Hallucination in AI-Generated Investment Summaries for Indian Retail Investors
+Student Name: Prakhar Katyayan
+Cohort / Programme: Cohort C29 - MSc Data Science (upGrad / Liverpool John Moores University)
+GitHub Code & Dataset Repository: https://github.com/Imkatyayan/thesis-rag-finance
+
+Key Final Deliverables Summary:
+1. Empirical & Holdout Corpus: 140 verified Indian financial assets (100 NSE NIFTY 100 equities across Screener.in/NSE Consolidated & Standalone disclosures + 40 AMFI Direct Growth equity/index mutual funds; 519 auditable claims) plus a disjoint 35-asset NIFTY Midcap 150 + AMFI out-of-sample holdout evaluated inside a 175-document index.
+2. Open-Source Reproducible Architecture: Quantized 3B local model (llama3.2:3b, temp=0.0, ~2.58 GB peak RSS) benchmarked across Prompt-Only (System A: 0.71% FFS), Vector RAG (System B: 98.21% FFS), and Hybrid RRF + Top Normalized Anchors + Deterministic Two-Pass Verify-Regenerate (System C: 99.76% FFS; exploratory exact Wilcoxon p = 0.0313 vs. B, exact Sign test p = 0.1094, Claim McNemar exact p = 0.0059; Unseen Holdout N=35: 100.00% FFS vs. 94.29% Unfiltered Dense RAG).
+3. Controlled Component Ablations & Distractor Controls: Factorial isolation (N=15) confirmed top-of-chunk structured anchor blocks rescue 5/5 mega-cap collapses (100.0% vs. 50.0% for commas-only inside dense tables), while matched-length distractor controls confirmed entity-specific grounding (Distractor Prompt-A: 0.00% FFS; Selected Equities B: 75.00%; Padded Clean+PNB Control: 90.00%; System C: 100.00%).
+4. Governance & Extractor Audit: System C achieved 97.86% explicit source attribution (57.86% strict bracketed [Source: ...] tags) and 98.57% non-advice disclaimer compliance across N=140 (0.00% in System A/B where omitted by prompt), backed by a stratified 105-output (387-slot) manual audit yielding 100.0% binary PASS/FAIL agreement.
+
+Could you kindly reply to this email confirming your acknowledgement/approval for my final thesis submission so that I may export this confirmation as PDF ("Supervisor Email Acknowledgement – PDF") for both the First Marker and Second Marker Turnitin links before 9 December 2026?
+
+Please let me know if any additional details are required.
+
+Warm regards,
+Prakhar Katyayan
+Cohort C29

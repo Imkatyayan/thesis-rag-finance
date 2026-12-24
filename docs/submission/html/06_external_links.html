@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>External Links Document</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 2.5cm 2.0cm 2.5cm 3.0cm;
+  @bottom-center {
+    content: counter(page);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    color: #000000;
+    vertical-align: middle;
+  }
+}
+body {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt;
+  line-height: 1.5;
+  color: #000000;
+  margin: 0;
+  padding: 0;
+  text-align: justify;
+}
+.front-heading {
+  font-size: 12pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 0 18pt 0;
+  page-break-after: avoid;
+}
+.h-lvl1 {
+  font-size: 12pt;
+  font-weight: bold;
+  text-align: left;
+  margin: 18pt 0 12pt 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+.meta-item {
+  margin: 0 0 6pt 0;
+  font-size: 12pt;
+  line-height: 1.5;
+  text-align: left;
+}
+.body-p {
+  margin: 0 0 12pt 0;
+  font-size: 12pt;
+  line-height: 1.5;
+  text-align: justify;
+}
+.dataset-item {
+  padding-left: 1.27cm;
+  text-indent: -1.27cm;
+  margin: 0 0 9pt 0;
+  font-size: 12pt;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+code {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 10pt;
+}
+a {
+  color: #0563c1;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+  <div class="front-heading">EXTERNAL LINKS DOCUMENT</div>
+
+  <p class="meta-item"><strong>Thesis Title:</strong> Grounding the Explanation: A Retrieval-Augmented Approach to Reducing Factual Hallucination in AI-Generated Investment Summaries for Indian Retail Investors</p>
+  <p class="meta-item"><strong>Student Name:</strong> Prakhar Katyayan</p>
+  <p class="meta-item"><strong>Programme:</strong> Master of Science (MSc) Data Science, Liverpool John Moores University (upGrad Cohort C29)</p>
+  <p class="meta-item"><strong>Supervisor Name:</strong> Shubham K Gupta</p>
+
+  <h2 class="h-lvl1">1. Video Presentation and Submission Archive</h2>
+  <p class="body-p">The recorded thesis defense presentation and complete submission PDFs folder are hosted on Google Drive with link-sharing enabled (<em>"Anyone on the internet with this link can view"</em>, no sign-in required). The presenter's face remains clearly visible throughout the recording.</p>
+  <p class="dataset-item"><strong>Video Presentation Link:</strong> <a href="https://drive.google.com/file/d/1KXNGztDbnw9eBV9Lcru3RItBVxAEktD9/view?usp=sharing">https://drive.google.com/file/d/1KXNGztDbnw9eBV9Lcru3RItBVxAEktD9/view?usp=sharing</a></p>
+  <p class="dataset-item"><strong>All Submission PDFs Folder Link:</strong> <a href="https://drive.google.com/drive/folders/1MVbNwg_4BoUdkTO0VbAT9PEqwSucD9R8?usp=sharing">https://drive.google.com/drive/folders/1MVbNwg_4BoUdkTO0VbAT9PEqwSucD9R8?usp=sharing</a></p>
+
+  <h2 class="h-lvl1">2. Source Code Repository (Public Main Branch)</h2>
+  <p class="body-p">All RAG pipeline modules, deterministic factuality evaluators, sensitivity benchmarks, extractor audits, factorial ablations, and holdout evaluation scripts are publicly hosted in the project repository on GitHub (<code>main</code> branch).</p>
+  <p class="dataset-item"><strong>Primary GitHub Repository:</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance">https://github.com/Imkatyayan/thesis-rag-finance</a></p>
+  <p class="dataset-item"><strong>Hybrid RRF, Anchors, and Verify-Regenerate Engine (<code>src/rag_system.py</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/src/rag_system.py">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/src/rag_system.py</a></p>
+  <p class="dataset-item"><strong>Factuality Scorer and Exact Statistical Suite (<code>src/evaluation.py</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/src/evaluation.py">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/src/evaluation.py</a></p>
+  <p class="dataset-item"><strong>Primary 140-Asset Benchmark Runner (<code>notebooks/run_nifty100_eval.py</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/notebooks/run_nifty100_eval.py">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/notebooks/run_nifty100_eval.py</a></p>
+  <p class="dataset-item"><strong>Retrieval Hyperparameter Sensitivity Sweep (<code>notebooks/run_retrieval_sensitivity.py</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/notebooks/run_retrieval_sensitivity.py">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/notebooks/run_retrieval_sensitivity.py</a></p>
+  <p class="dataset-item"><strong>Extractor Validation Audit Script (<code>notebooks/run_extractor_audit.py</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/notebooks/run_extractor_audit.py">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/notebooks/run_extractor_audit.py</a></p>
+  <p class="dataset-item"><strong>Factorial Ablation and Diagnostics Runner (<code>notebooks/run_factorial_and_diagnostics.py</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/notebooks/run_factorial_and_diagnostics.py">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/notebooks/run_factorial_and_diagnostics.py</a></p>
+  <p class="dataset-item"><strong>Unseen 35-Asset Holdout Runner (<code>notebooks/run_holdout_eval.py</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/notebooks/run_holdout_eval.py">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/notebooks/run_holdout_eval.py</a></p>
+  <p class="dataset-item"><strong>Interactive Comparison Dashboard (<code>docs/comparison_dashboard.html</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/docs/comparison_dashboard.html">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/docs/comparison_dashboard.html</a></p>
+
+  <h2 class="h-lvl1">3. Public Study Datasets and Evaluation Artifacts</h2>
+  <p class="body-p">All verified equity and mutual fund ground-truth datasets, constituent lists, and frozen evaluation JSON artifacts are archived under the <code>data/processed/</code> and <code>data/raw/</code> directories of the public repository.</p>
+  <p class="dataset-item"><strong>Processed Datasets Directory (<code>data/processed/</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/tree/main/data/processed">https://github.com/Imkatyayan/thesis-rag-finance/tree/main/data/processed</a></p>
+  <p class="dataset-item"><strong>NSE NIFTY 50 Verified Equities Ground Truth (<code>nifty50_verified.json</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/nifty50_verified.json">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/nifty50_verified.json</a></p>
+  <p class="dataset-item"><strong>NSE NIFTY 100 Verified Equities Ground Truth (N = 100 Equities, <code>nifty100_verified.json</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/nifty100_verified.json">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/nifty100_verified.json</a></p>
+  <p class="dataset-item"><strong>AMFI Verified Mutual Funds Ground Truth (N = 40 Schemes, <code>amfi_funds_verified.json</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/amfi_funds_verified.json">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/amfi_funds_verified.json</a></p>
+  <p class="dataset-item"><strong>Full Three-System LLM Evaluation (140 Assets / 519 Claims, <code>nifty100_llm_eval.json</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/nifty100_llm_eval.json">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/nifty100_llm_eval.json</a></p>
+  <p class="dataset-item"><strong>Open-Corpus Retrieval Benchmark (140 Queries, <code>retrieval_benchmark.json</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/retrieval_benchmark.json">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/retrieval_benchmark.json</a></p>
+  <p class="dataset-item"><strong>Retrieval Sensitivity Sweep Results (<code>retrieval_sensitivity.json</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/retrieval_sensitivity.json">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/retrieval_sensitivity.json</a></p>
+  <p class="dataset-item"><strong>Factorial Ablation and Error-Origin Diagnostics Results (<code>ablation_eval.json</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/ablation_eval.json">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/ablation_eval.json</a></p>
+  <p class="dataset-item"><strong>Extractor Precision/Recall Audit (387 Claim Slots, <code>extractor_audit.json</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/extractor_audit.json">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/extractor_audit.json</a></p>
+  <p class="dataset-item"><strong>Relevant-Plus-Distractor Context Control Results (<code>context_control_eval.json</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/context_control_eval.json">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/context_control_eval.json</a></p>
+  <p class="dataset-item"><strong>Unseen Holdout Ground Truth (25 Midcap 150 Equities + 10 AMFI Funds, <code>midcap_holdout_verified.json</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/midcap_holdout_verified.json">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/midcap_holdout_verified.json</a></p>
+  <p class="dataset-item"><strong>Unseen 35-Asset Holdout Evaluation Results (<code>holdout_eval.json</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/holdout_eval.json">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/processed/holdout_eval.json</a></p>
+  <p class="dataset-item"><strong>Raw Data and Index Directory (<code>data/raw/</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/tree/main/data/raw">https://github.com/Imkatyayan/thesis-rag-finance/tree/main/data/raw</a></p>
+  <p class="dataset-item"><strong>NSE NIFTY 50 Index Constituent List (<code>ind_nifty50list.csv</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/raw/indices/ind_nifty50list.csv">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/raw/indices/ind_nifty50list.csv</a></p>
+  <p class="dataset-item"><strong>NSE NIFTY 100 Index Constituent List (<code>ind_nifty100list.csv</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/raw/indices/ind_nifty100list.csv">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/raw/indices/ind_nifty100list.csv</a></p>
+  <p class="dataset-item"><strong>NSE NIFTY Midcap 150 Index Constituent List (<code>ind_niftymidcap150list.csv</code>):</strong> <a href="https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/raw/indices/ind_niftymidcap150list.csv">https://github.com/Imkatyayan/thesis-rag-finance/blob/main/data/raw/indices/ind_niftymidcap150list.csv</a></p>
+
+  <h2 class="h-lvl1">4. External Public Market Data Portals and Benchmark Datasets</h2>
+  <p class="body-p">All public financial filings portals, mutual-fund APIs, and open academic datasets referenced and utilized during corpus construction and evaluation are listed below.</p>
+  <p class="dataset-item"><strong>PHANTOM External Financial Hallucination Dataset (Ji et al., 2025, Hugging Face):</strong> <a href="https://huggingface.co/datasets/seyled/Phantom_Hallucination_Detection">https://huggingface.co/datasets/seyled/Phantom_Hallucination_Detection</a></p>
+  <p class="dataset-item"><strong>NIFTY 50 Stock Market Data (Rao, 2021, Kaggle):</strong> <a href="https://www.kaggle.com/datasets/rohanrao/nifty50-stock-market-data">https://www.kaggle.com/datasets/rohanrao/nifty50-stock-market-data</a></p>
+  <p class="dataset-item"><strong>Screener.in Company Financial Statements and Key Ratios (NSE NIFTY 100 and Midcap 150 Equities):</strong> <a href="https://www.screener.in/">https://www.screener.in/</a></p>
+  <p class="dataset-item"><strong>Association of Mutual Funds in India (AMFI) Net Asset Value and Scheme Data Portal:</strong> <a href="https://www.amfiindia.com/net-asset-value">https://www.amfiindia.com/net-asset-value</a></p>
+  <p class="dataset-item"><strong>MFapi.in Indian Mutual Fund Historical NAV JSON API (AMFI Scheme Endpoint):</strong> <a href="https://api.mfapi.in/">https://api.mfapi.in/</a></p>
+  <p class="dataset-item"><strong>National Stock Exchange of India (NSE India) Corporate Filings (Quarterly Financial Results):</strong> <a href="https://www.nseindia.com/companies-listing/corporate-filings-financial-results">https://www.nseindia.com/companies-listing/corporate-filings-financial-results</a></p>
+  <p class="dataset-item"><strong>National Stock Exchange of India (NSE India) Monthly Investor Data (Demat Accounts):</strong> <a href="https://www.nseindia.com/invest/resources/download/Monthly_Investor.pdf">https://www.nseindia.com/invest/resources/download/Monthly_Investor.pdf</a></p>
+
+  <p class="body-p">All video, submission PDF, source-code, and dataset links above resolve publicly via Google Drive link-sharing, official public market data portals, open dataset repositories, or the <code>main</code> branch of the GitHub repository.</p>
+</body>
+</html>

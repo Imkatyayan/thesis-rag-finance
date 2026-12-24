@@ -207,3 +207,68 @@ def test_error_taxonomy_indian_format_and_hybrid_retrieval():
 
     bench = benchmark_retrieval(idx, [parsed], [fund])
     assert bench["hybrid_rrf_rerank"]["metrics"]["overall"]["recall_at_1_pct"] == 100.0
+
+
+def test_citation_strict_and_explicit_feed_checks():
+    from src.evaluation import check_citation_and_guardrail
+
+    casual_echo = (
+        "State Bank of India (NSE symbol SBIN, AMFI Code 150677) reported strong revenue. "
+        "This is for informational purposes and not investment advice."
+    )
+    strict_tagged = (
+        "State Bank of India posted TTM Revenue of Rs 4,50,000 Cr [Source: Screener.in]. "
+        "Informational summary only; not investment advice."
+    )
+    feed_named = (
+        "SBI Nifty Smallcap 250 NAV stands at Rs 19.2530 as per AMFI NAV History. "
+        "For informational purposes only, not investment advice."
+    )
+
+    r_echo = check_citation_and_guardrail(casual_echo)
+    r_strict = check_citation_and_guardrail(strict_tagged)
+    r_feed = check_citation_and_guardrail(feed_named)
+
+    assert r_echo["citation_present"] is False
+    assert r_echo["citation_strict_tag"] is False
+    assert r_strict["citation_present"] is True
+    assert r_strict["citation_strict_tag"] is True
+    assert r_feed["citation_present"] is True
+    assert r_feed["citation_strict_tag"] is False
+
+
+def test_score_summary_tracks_null_slot_hallucinations():
+    from src.evaluation import score_summary
+
+    bank_gt = {
+        "ttm_revenue_cr": 150000.0,
+        "ttm_net_profit_cr": 45000.0,
+        "debt_to_equity": None,
+        "promoter_holding_pct": 25.64,
+    }
+    hallucinated_de = (
+        "ICICI Bank recorded TTM Revenue of Rs 1,50,000 Cr and Net Profit of Rs 45,000 Cr, "
+        "with a Debt-to-Equity ratio of 25.64 and Promoter Holding at 25.64% [Source: Screener.in]. "
+        "Not investment advice."
+    )
+    res = score_summary(bank_gt, hallucinated_de)
+    assert res["ffs"] == 1.0
+    assert res["citation_strict_tag"] is True
+    assert "debt_to_equity" in res["null_slot_hallucinations"]
+    assert res["null_slot_hallucinations"]["debt_to_equity"] == 25.64
+
+
+def test_wilcoxon_report_exact_and_sign_test():
+    from src.evaluation import compute_wilcoxon_report
+
+    b_scores = [0.5, 0.5, 0.5, 0.5, 0.5, 1.0] + [1.0] * 134
+    c_scores = [1.0, 1.0, 1.0, 1.0, 1.0, 0.6666666667] + [1.0] * 134
+    rep = compute_wilcoxon_report(b_scores, c_scores)
+    assert rep["n_samples"] == 140
+    assert rep["n_positive_diffs"] == 5
+    assert rep["n_negative_diffs"] == 1
+    assert abs(rep["p_value"] - 0.03125) < 1e-6
+    assert abs(rep["sign_test_p"] - 0.109375) < 1e-6
+    assert "p_value_asymptotic" in rep
+    assert "rank_biserial_nonzero" in rep
+

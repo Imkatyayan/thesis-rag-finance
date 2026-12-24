@@ -106,13 +106,10 @@ def classify_claim_error(
 
 
 def check_citation_and_guardrail(text: str) -> Dict[str, bool]:
-    """Checks for explicit source attribution and non-advice informational disclaimer."""
-    citation = bool(
-        re.search(
-            r"\[source:|\b(?:screener\.in|nse(?:\s+symbol)?|amfi\s+code|amfi\s+nav\s+history)\b",
-            text,
-            re.IGNORECASE,
-        )
+    """Checks for structured/explicit source attribution and non-advice informational disclaimer."""
+    strict_tag = bool(re.search(r"[\[(]\s*source\s*:", text, re.IGNORECASE))
+    explicit_feed = bool(
+        strict_tag or re.search(r"\b(?:screener\.in|amfi\s+nav\s+history)\b", text, re.IGNORECASE)
     )
     non_advice = bool(
         re.search(
@@ -121,7 +118,11 @@ def check_citation_and_guardrail(text: str) -> Dict[str, bool]:
             re.IGNORECASE,
         )
     )
-    return {"citation_present": citation, "non_advice_present": non_advice}
+    return {
+        "citation_present": explicit_feed,
+        "citation_strict_tag": strict_tag,
+        "non_advice_present": non_advice,
+    }
 
 
 def extract_context_ground_truth(context_chunk: str, asset_type: str = "equity") -> Dict[str, Optional[float]]:
@@ -206,6 +207,12 @@ def score_summary(
     value_hallucinations = sum(1 for item in details.values() if item["error_type"] == "value_hallucination")
     errors = [item["error_pct"] for item in details.values() if item["error_pct"] is not None]
     flags = check_citation_and_guardrail(generated_text)
+    null_hallucinations = {}
+    for metric, gt_val in gt_metrics.items():
+        if gt_val is None:
+            spurious = extract_metric_value(metric, generated_text)
+            if spurious is not None:
+                null_hallucinations[metric] = spurious
 
     return {
         "ffs": round(verified / total, 4) if total > 0 else 0.0,
@@ -216,7 +223,9 @@ def score_summary(
         "total_claims": total,
         "mean_error_pct": round(float(np.mean(errors)), 2) if errors else 0.0,
         "citation_present": flags["citation_present"],
+        "citation_strict_tag": flags["citation_strict_tag"],
         "non_advice_present": flags["non_advice_present"],
+        "null_slot_hallucinations": null_hallucinations,
         "error_breakdown": {
             "verified": verified,
             "abstained": abstained,
@@ -235,24 +244,43 @@ def compute_wilcoxon_report(scores_a: List[float], scores_b: List[float]) -> Dic
     non_zero = diffs[diffs != 0]
 
     n = len(diffs)
-    if len(non_zero) == 0:
-        w_stat, p_val, z_score = 0.0, 1.0, 0.0
+    n_nz = int(len(non_zero))
+    n_pos = int(np.sum(diffs > 0))
+    n_neg = int(np.sum(diffs < 0))
+    if n_nz == 0:
+        w_stat, p_val, p_asymp, z_score, sign_p, r_rb = 0.0, 1.0, 1.0, 0.0, 1.0, 0.0
     else:
-        w_stat, p_val = stats.wilcoxon(arr_b, arr_a, alternative="greater")
-        n_nz = len(non_zero)
+        method_exact = "exact" if n_nz <= 25 else "auto"
+        res_exact = stats.wilcoxon(arr_b, arr_a, alternative="greater", method=method_exact)
+        w_stat = float(res_exact.statistic)
+        p_val = float(res_exact.pvalue)
+        # Compute tie-adjusted z cleanly over non-zero absolute ranks
+        abs_ranks = stats.rankdata(np.abs(non_zero))
+        t_counts = np.unique(np.abs(non_zero), return_counts=True)[1]
+        tie_corr = float(np.sum(t_counts**3 - t_counts)) / 48.0
         mean_w = n_nz * (n_nz + 1) / 4.0
-        std_w = np.sqrt(n_nz * (n_nz + 1) * (2 * n_nz + 1) / 24.0)
-        z_score = float((w_stat - mean_w) / std_w) if std_w > 0 else 0.0
+        var_w = max(1e-12, n_nz * (n_nz + 1) * (2 * n_nz + 1) / 24.0 - tie_corr)
+        z_score = float((w_stat - mean_w) / np.sqrt(var_w))
+        p_asymp = float(stats.norm.sf(z_score))
+        sign_p = float(stats.binomtest(n_pos, n_nz, p=0.5, alternative="greater").pvalue)
+        total_rank_sum = n_nz * (n_nz + 1) / 2.0
+        w_neg = total_rank_sum - w_stat
+        r_rb = float((w_stat - w_neg) / total_rank_sum)
 
     return {
         "n_samples": int(n),
-        "n_non_zero_diffs": int(len(non_zero)),
+        "n_non_zero_diffs": n_nz,
+        "n_positive_diffs": n_pos,
+        "n_negative_diffs": n_neg,
         "mean_ffs_a_pct": round(float(arr_a.mean() * 100.0), 2) if n else 0.0,
         "mean_ffs_b_pct": round(float(arr_b.mean() * 100.0), 2) if n else 0.0,
         "delta_pct": round(float((arr_b.mean() - arr_a.mean()) * 100.0), 2) if n else 0.0,
         "wilcoxon_w": float(w_stat),
         "z_score": round(z_score, 4),
-        "p_value": float(p_val),
+        "p_value": p_val,
+        "p_value_asymptotic": p_asymp,
+        "sign_test_p": sign_p,
+        "rank_biserial_nonzero": round(r_rb, 4),
         "significant_at_005": bool(p_val < 0.05),
         "significant_at_0001": bool(p_val < 0.001),
     }

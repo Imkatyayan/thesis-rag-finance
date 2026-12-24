@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>AI-Use Declaration</title>
+<style>
+@page {
+    size: A4 portrait;
+    margin: 12mm 15mm 12mm 15mm;
+}
+* { box-sizing: border-box; }
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    font-size: 9.4pt;
+    line-height: 1.38;
+    margin: 0;
+}
+.header-band {
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 7px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+.header-band h1 {
+    font-size: 14.5pt;
+    margin: 0;
+    color: #0f172a;
+    letter-spacing: -0.2px;
+}
+.header-sub {
+    font-size: 8.5pt;
+    color: #475569;
+    margin-top: 2px;
+}
+.badge-cohort {
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+.action-banner {
+    background: #fffbeb;
+    border: 1px solid #f59e0b;
+    border-left: 4px solid #d97706;
+    border-radius: 5px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    font-size: 8.6pt;
+    color: #78350f;
+}
+.placeholder {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px dashed #d97706;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 700;
+}
+h2 {
+    font-size: 10.8pt;
+    color: #0f172a;
+    border-left: 4px solid #2563eb;
+    padding-left: 7px;
+    margin: 10px 0 6px 0;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5px 0 8px 0;
+    font-size: 8.9pt;
+}
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 7px;
+    text-align: left;
+    vertical-align: top;
+}
+th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    width: 26%;
+}
+a { color: #1d4ed8; text-decoration: none; word-break: normal; overflow-wrap: anywhere; }
+.code-url {
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 8.3pt;
+    color: #0f172a;
+}
+.sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+}
+.sig-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 8px 10px;
+    background: #f8fafc;
+    font-size: 8.8pt;
+}
+.footer-note {
+    margin-top: 9px;
+    padding-top: 6px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 7.9pt;
+    color: #64748b;
+}
+ul { margin: 4px 0 7px 16px; padding: 0; }
+li { margin-bottom: 3px; }
+p { margin: 4px 0 6px 0; }
+.email-box {
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+    padding: 9px 11px;
+    background: #f8fafc;
+    font-size: 8.4pt;
+    line-height: 1.32;
+    white-space: pre-wrap;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+</style>
+</head>
+<body>
+  <div class="header-band">
+    <div>
+      <h1>Declaration of Generative AI Use</h1>
+      <div class="header-sub">Academic Integrity &amp; Research Transparency Statement &bull; Cohort C29</div>
+    </div>
+    <div class="badge-cohort">Mandatory PDF 4/6</div>
+  </div>
+
+  <div class="action-banner">
+    <strong>Verification Note:</strong> Confirm author and supervisor metadata below matches your Final Thesis Report prior to uploading identically to both Marker submission links.
+  </div>
+
+  <table>
+    <tr><th>Student Name</th><td>Prakhar Katyayan</td></tr>
+    <tr><th>Cohort / Awarding Body</th><td>Cohort C29 (upGrad / Liverpool John Moores University)</td></tr>
+    <tr><th>Supervisor Name</th><td>Shubham K Gupta</td></tr>
+    <tr><th>Thesis Title</th><td>Grounding the Explanation: A Retrieval-Augmented Approach to Reducing Factual Hallucination in AI-Generated Investment Summaries for Indian Retail Investors</td></tr>
+    <tr><th>Submission Date</th><td>December 2026 (Deadline: 9 December 2026)</td></tr>
+  </table>
+
+  <h2>1. Generative AI Systems Evaluated as Experimental Research Subjects</h2>
+  <p>The primary object of investigation in this empirical study is the numerical factuality and hallucination behaviour of quantized open-source Small Language Models under different grounding architectures:</p>
+  <ul>
+    <li><strong><code>llama3.2:3b</code> (via local Ollama server):</strong> Executed deterministically at <code>temperature = 0.0</code> (~<code>2.58 GB</code> measured peak RSS) across 140 benchmark assets, 10 distractor and 10 padded-context controls, factorial component ablations (<code>N=15</code> + 10 negative-CAGR funds), and a disjoint 35-asset NIFTY Midcap 150 + AMFI holdout (<code>nifty100_llm_eval.json</code>, <code>ablation_eval.json</code>, <code>holdout_eval.json</code>).</li>
+    <li><strong><code>all-MiniLM-L6-v2</code> (via ChromaDB local ONNX <code>DefaultEmbeddingFunction</code>):</strong> Used strictly as the local dense embedding index inside ChromaDB and benchmarked across Okapi BM25, pure RRF, and Hybrid Reciprocal Rank Fusion (RRF) on canonical and stripped noisy queries across 140- and 175-document stores.</li>
+  </ul>
+
+  <h2>2. AI-Assisted Research, Coding &amp; Editorial Tools Used by the Author</h2>
+  <table>
+    <tr>
+      <th>Tool / Category</th>
+      <th>Permitted Purpose &amp; Scope</th>
+      <th>Human Verification &amp; Ownership</th>
+    </tr>
+    <tr>
+      <td>AI Coding &amp; Drafting Assistant</td>
+      <td>Code refactoring assistance for evaluation harnesses, HTML/CSS and OOXML document formatting scripts, figure layout generation (<code>matplotlib</code>), grammar refinement, and editorial structuring of thesis chapters.</td>
+      <td>The author designed the research methodology, constructed the 140-asset Screener.in/AMFI corpus, executed all local model benchmarks, audited raw JSON outputs line-by-line (including catching unit scale drift, <code>IDEA</code> null debt-to-equity artifacts, and sibling AMFI chunk <code>150677</code>/<code>151727</code> errors), and accepts full responsibility for every factual claim, table, and citation.</td>
+    </tr>
+  </table>
+
+  <h2>3. Academic Integrity Confirmation</h2>
+  <ul>
+    <li>No proprietary client-confidential data or unauthorized third-party datasets were uploaded to external cloud LLM APIs; all experimental inference on the 140-asset financial dataset ran locally on Apple Silicon hardware via Ollama.</li>
+    <li>All numerical metrics, statistical hypothesis tests (exact one-sided Wilcoxon signed-rank <code>W</code>, exact binomial Sign test, paired Cochran's <code>Q</code>, claim-level exact McNemar <code>p</code>, non-tied rank-biserial <code>r<sub>rb</sub></code>, effect size <code>r = z/&radic;N</code>, and Fisher's exact <code>p</code>), error counts across 519 claims, 387-slot manual audit records, factorial ablations, 35-asset holdout runs, and verbatim case outputs match committed repository JSON outputs without fabrication or selective omission.</li>
+    <li>All academic literature citations were independently verified against published bibliographic metadata and written in original Harvard-formatted synthesis to maintain Turnitin similarity strictly below 10%.</li>
+  </ul>
+
+  <div class="sig-grid">
+    <div class="sig-box">
+      <strong>Author Declaration Signature</strong><br><br>
+      Signature: <em>Prakhar Katyayan</em><br>
+      Date: December 2026
+    </div>
+    <div class="sig-box">
+      <strong>Repository Verification Reference</strong><br><br>
+      GitHub: <a class="code-url" href="https://github.com/Imkatyayan/thesis-rag-finance">Imkatyayan/thesis-rag-finance</a><br>
+      Public Main Branch (HTTP 200 Verified)
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,346 @@
+{
+  "stratified_sample_outputs": 105,
+  "stratified_sample_assets": {
+    "equities": 25,
+    "funds": 10
+  },
+  "stratified_evaluated_slots": 387,
+  "manual_inspection_findings": {
+    "non_null_slots_inspected": 387,
+    "binary_pass_fail_agreement_count": 387,
+    "binary_pass_fail_agreement_pct": 100.0,
+    "scalar_parse_artifacts_in_failed_outputs": [
+      {
+        "system": "system_a",
+        "asset_id": "DLF",
+        "metric": "ttm_revenue_cr",
+        "extracted": 2022.0,
+        "actual_in_text": 53441.0
+      },
+      {
+        "system": "system_a",
+        "asset_id": "DLF",
+        "metric": "ttm_net_profit_cr",
+        "extracted": 2022.0,
+        "actual_in_text": 6357.0
+      },
+      {
+        "system": "system_a",
+        "asset_id": "150673",
+        "metric": "cagr_3yr",
+        "extracted": 12.0,
+        "actual_in_text": 15.0
+      }
+    ],
+    "null_slots_inspected": 3,
+    "null_slot_hallucinations_confirmed": [
+      "system_a:IDEA",
+      "system_b:IDEA",
+      "system_c:IDEA"
+    ]
+  },
+  "suspicious_extractor_flags_in_sample": [],
+  "full_420_audit": {
+    "system_a": {
+      "null_slot_hallucinations_count": 1,
+      "null_slot_hallucinations": [
+        {
+          "asset_id": "IDEA",
+          "asset_type": "equity",
+          "null_slots": {
+            "debt_to_equity": 0.63
+          },
+          "text_excerpt": "I can't provide real-time or the most current financial information about Vodafone Idea Ltd. (IDEA) as my knowledge cutoff is December 2023, and financial data can change rapidly. However, I can provide a summary based on my knowledge cutoff:\n\nAs of December 2023, Vodafone Idea L"
+        }
+      ],
+      "entity_mismatch_count": 0,
+      "entity_mismatches": [],
+      "outputs_with_unscored_claims_count": 0,
+      "outputs_with_unscored_claims": []
+    },
+    "system_b": {
+      "null_slot_hallucinations_count": 1,
+      "null_slot_hallucinations": [
+        {
+          "asset_id": "IDEA",
+          "asset_type": "equity",
+          "null_slots": {
+            "debt_to_equity": 0.0
+          },
+          "text_excerpt": "Here is a concise 1-paragraph financial summary of Vodafone Idea Ltd. (IDEA):\n\nVodafone Idea Ltd. (IDEA) reported a Total Trailing Twelve Months (TTM) revenue of \u20b946,228 crore and a TTM net profit of \u20b936,955 crore. The company has a debt-to-equity ratio of 0, indicating no debt, "
+        }
+      ],
+      "entity_mismatch_count": 0,
+      "entity_mismatches": [],
+      "outputs_with_unscored_claims_count": 2,
+      "outputs_with_unscored_claims": [
+        {
+          "asset_id": "TATACAP",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "pe_ratio",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "TMCV",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "pe_ratio",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        }
+      ]
+    },
+    "system_c": {
+      "null_slot_hallucinations_count": 1,
+      "null_slot_hallucinations": [
+        {
+          "asset_id": "IDEA",
+          "asset_type": "equity",
+          "null_slots": {
+            "debt_to_equity": 25.64
+          },
+          "text_excerpt": "Vodafone Idea Ltd. has reported a Total Trailing Twelve Months (TTM) Revenue of \u20b946,228 Crore and a TTM Net Profit of \u20b936,955 Crore, with a Debt-to-Equity ratio of 25.64% and promoter holding a 25.64% stake. [Source: Screener.in/NSE (Consolidated), Sep 2026 | Company: Vodafone Id"
+        }
+      ],
+      "entity_mismatch_count": 1,
+      "entity_mismatches": [
+        {
+          "asset_id": "150677",
+          "asset_type": "fund",
+          "tag_mismatch": {
+            "expected": "150677",
+            "cited_in_source_tag": "151727"
+          },
+          "entity_matched": true,
+          "exact_clean_name": true,
+          "code_hit": false,
+          "matched_tokens": 4,
+          "total_core_tokens": 4,
+          "target_name": "SBI Nifty Smallcap 250 Index Fund",
+          "text_excerpt": "The SBI Nifty Smallcap 250 Index Fund - Direct Plan - Growth has a current NAV of INR 19.2388 (as of 2026-11-23), with a 1-Year CAGR of 5.55% and a 3-Year CAGR of 10.74%. [Source: AMFI NAV History, Code 151727, Date 2026-11-23]. Information"
+        }
+      ],
+      "outputs_with_unscored_claims_count": 20,
+      "outputs_with_unscored_claims": [
+        {
+          "asset_id": "APOLLOHOSP",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "ASIANPAINT",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "AXISBANK",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "BANKBARODA",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "BOSCHLTD",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "CIPLA",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "DIVISLAB",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "EICHERMOT",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "ETERNAL",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "past_fiscal_year"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "GODREJCP",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "HAL",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "IRFC",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "M&M",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "MAXHEALTH",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "RELIANCE",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "SIEMENS",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "TCS",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "TATACONSUM",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "TMCV",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        },
+        {
+          "asset_id": "VEDL",
+          "asset_type": "equity",
+          "extra_claim_types": [
+            "market_cap",
+            "roe_or_roce"
+          ],
+          "ungrounded_extra_numbers": []
+        }
+      ]
+    }
+  },
+  "sample_asset_ids": [
+    "TATACAP",
+    "BAJAJFINSV",
+    "ADANIGREEN",
+    "VBL",
+    "GRASIM",
+    "EICHERMOT",
+    "DLF",
+    "BEL",
+    "BAJFINANCE",
+    "TATAPOWER",
+    "POWERGRID",
+    "BSE",
+    "ENRIN",
+    "JIOFIN",
+    "ADANIPORTS",
+    "IDEA",
+    "TECHM",
+    "CUMMINSIND",
+    "DIVISLAB",
+    "NESTLEIND",
+    "SOLARINDS",
+    "TMCV",
+    "RELIANCE",
+    "CIPLA",
+    "TITAN",
+    "149254",
+    "118791",
+    "149868",
+    "150673",
+    "150902",
+    "151769",
+    "149870",
+    "151727",
+    "152135",
+    "151160"
+  ]
+}
